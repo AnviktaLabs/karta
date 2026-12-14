@@ -1,0 +1,59 @@
+{
+  "id": "portal_umang_epfo_status",
+  "name": "UMANG EPFO Passbook & Claim Status Lookup (Read-Only)",
+  "description": "Check EPFO passbook balance and claim status history on /portal/umang/epfo using a 12-digit UAN number.",
+  "intents": ["portal_umang_epfo_status", "umang_epfo_status", "check_epfo_status"],
+  "domains": ["127.0.0.1", "localhost", "umang.gov.in", "*.umang.gov.in"],
+  "requiredSlots": ["uan"],
+  "clarifyQuestions": {
+    "uan": "EPFO passbook aur claim status check karne ke liye aapka 12-digit UAN number batayein?"
+  },
+  "maxTier": "T1",
+  "allowLoopback": true,
+  "steps": [
+    {
+      "id": "fill-epfo-uan",
+      "description": "Enter 12-digit UAN number",
+      "action": {
+        "type": "type",
+        "text": "{{uan}}"
+      },
+      "target": {
+        "css": "#epfo-uan-input"
+      },
+      "fallbackTargets": [
+        { "label": "12-Digit UAN Number" },
+        { "role": "textbox", "name": "12-Digit UAN Number" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "click-epfo-lookup",
+      "description": "Click Check EPFO Status button",
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "css": "#epfo-lookup-btn"
+      },
+      "fallbackTargets": [
+        { "role": "button", "name": "Check EPFO Status" },
+        { "text": "Check EPFO Status" }
+      ],
+      "verify": {
+        "type": "element_visible",
+        "target": { "css": "#epfo-result" },
+        "timeoutMs": 5000
+      },
+      "retries": 1
+    },
+    {
+      "id": "observe-epfo-status",
+      "description": "Observe EPFO passbook summary and claim status history",
+      "action": {
+        "type": "observe"
+      },
+      "extractKey": "umang_epfo_status"
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "id": "portal_gst_gstr1_submit",
+  "name": "GST GSTR-1 Invoice Summary Submission to EVC OTP Handover (T2 Approval-Gated)",
+  "description": "Fill GSTR-1 taxpayer GSTIN, return period, B2B taxable value, and IGST/CGST/SGST totals on /portal/gst/gstr1, request T2 approval to submit return, and pause cleanly at EVC OTP handover.",
+  "intents": ["portal_gst_gstr1_submit", "gst_gstr1_submit", "submit_gstr1"],
+  "domains": ["127.0.0.1", "localhost", "gst.gov.in", "*.gst.gov.in"],
+  "requiredSlots": ["gstin", "returnPeriod", "taxableValue"],
+  "optionalSlots": ["igst", "cgst", "sgst"],
+  "clarifyQuestions": {
+    "gstin": "GSTR-1 return file karne ke liye 15-character Taxpayer GSTIN batayein?",
+    "returnPeriod": "Kis return period ka GSTR-1 submit karna hai (e.g. 2026-11 ya 2026-10)?",
+    "taxableValue": "B2B Taxable Value (INR mein) kitni enter karni hai?",
+    "igst": "IGST amount (INR mein) kitna hai (nahi hai to 0 batayein)?",
+    "cgst": "CGST amount (INR mein) kitna hai?",
+    "sgst": "SGST amount (INR mein) kitna hai (CGST ke barabar hona chahiye)?"
+  },
+  "maxTier": "T2",
+  "allowLoopback": true,
+  "steps": [
+    {
+      "id": "fill-gstr1-gstin",
+      "description": "Enter taxpayer GSTIN",
+      "action": {
+        "type": "type",
+        "text": "{{gstin}}"
+      },
+      "target": {
+        "css": "#gstr1-gstin"
+      },
+      "fallbackTargets": [
+        { "label": "Taxpayer GSTIN" },
+        { "role": "textbox", "name": "Taxpayer GSTIN" },
+        { "placeholder": "e.g. 27AABCU9603R1ZM" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "select-gstr1-period",
+      "description": "Select GSTR-1 return period",
+      "action": {
+        "type": "select",
+        "value": "{{returnPeriod}}"
+      },
+      "target": {
+        "css": "#gstr1-period"
+      },
+      "fallbackTargets": [
+        { "label": "Return Period" },
+        { "role": "combobox", "name": "Return Period" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "fill-gstr1-taxable-value",
+      "description": "Enter B2B taxable value in INR",
+      "action": {
+        "type": "type",
+        "text": "{{taxableValue}}"
+      },
+      "target": {
+        "css": "#gstr1-taxable-value"
+      },
+      "fallbackTargets": [
+        { "label": "B2B Taxable Value (INR)" },
+        { "role": "spinbutton", "name": "B2B Taxable Value (INR)" },
+        { "placeholder": "e.g. 100000" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "fill-gstr1-igst",
+      "description": "Optionally enter IGST amount",
+      "action": {
+        "type": "type",
+        "text": "{{igst}}"
+      },
+      "target": {
+        "css": "#gstr1-igst"
+      },
+      "fallbackTargets": [
+        { "label": "IGST Amount (INR)" },
+        { "role": "spinbutton", "name": "IGST Amount (INR)" }
+      ],
+      "optional": true,
+      "retries": 1
+    },
+    {
+      "id": "fill-gstr1-cgst",
+      "description": "Optionally enter CGST amount",
+      "action": {
+        "type": "type",
+        "text": "{{cgst}}"
+      },
+      "target": {
+        "css": "#gstr1-cgst"
+      },
+      "fallbackTargets": [
+        { "label": "CGST Amount (INR)" },
+        { "role": "spinbutton", "name": "CGST Amount (INR)" }
+      ],
+      "optional": true,
+      "retries": 1
+    },
+    {
+      "id": "fill-gstr1-sgst",
+      "description": "Optionally enter SGST amount",
+      "action": {
+        "type": "type",
+        "text": "{{sgst}}"
+      },
+      "target": {
+        "css": "#gstr1-sgst"
+      },
+      "fallbackTargets": [
+        { "label": "SGST Amount (INR)" },
+        { "role": "spinbutton", "name": "SGST Amount (INR)" }
+      ],
+      "optional": true,
+      "retries": 1
+    },
+    {
+      "id": "submit-gstr1-return",
+      "description": "Submit GSTR-1 return to proceed to EVC OTP verification (T2 approval required)",
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "css": "#gstr1-submit-btn"
+      },
+      "fallbackTargets": [
+        { "role": "button", "name": "Submit Return" },
+        { "text": "Submit Return" }
+      ],
+      "tierOverride": "T2",
+      "verify": {
+        "type": "url_contains",
+        "value": "/portal/gst/gstr1/evc",
+        "timeoutMs": 5000
+      },
+      "retries": 1,
+      "expectHandover": "otp"
+    },
+    {
+      "id": "observe-gstr1-evc-handover",
+      "description": "Observe GSTR-1 EVC OTP verification screen and hand over to the user",
+      "action": {
+        "type": "observe"
+      },
+      "expectHandover": "otp",
+      "extractKey": "gst_gstr1_evc_handover"
+    }
+  ]
+}

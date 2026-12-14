@@ -1,0 +1,79 @@
+{
+  "id": "recipe_shop_price_lookup",
+  "name": "Product Price & Specs Lookup (BazaarKart)",
+  "description": "Search for a product on /shop, open the matching item page, and extract price and specifications.",
+  "intents": ["shop_price_lookup", "check_price", "product_price"],
+  "domains": ["127.0.0.1", "localhost"],
+  "requiredSlots": ["query"],
+  "clarifyQuestions": {
+    "query": "Aap kis product ka price aur specs check karna chahte hain?"
+  },
+  "maxTier": "T1",
+  "allowLoopback": true,
+  "steps": [
+    {
+      "id": "type-shop-search",
+      "description": "Type product name into Search Products input",
+      "action": {
+        "type": "type",
+        "text": "{{query}}"
+      },
+      "target": {
+        "css": "#shop-search"
+      },
+      "fallbackTargets": [
+        { "label": "Search Products" },
+        { "placeholder": "Search phones, keyboards, laptops..." }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "click-shop-search-btn",
+      "description": "Click Filter Products to search catalog",
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "css": "#shop-filter-btn"
+      },
+      "fallbackTargets": [
+        { "role": "button", "name": "Filter Products" },
+        { "text": "Filter Products" }
+      ],
+      "verify": {
+        "type": "url_contains",
+        "value": "q=",
+        "timeoutMs": 5000
+      },
+      "retries": 1
+    },
+    {
+      "id": "open-first-product",
+      "description": "Open matching product details page",
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "css": ".product-link"
+      },
+      "fallbackTargets": [
+        { "css": "#product-list a" },
+        { "role": "link" }
+      ],
+      "verify": {
+        "type": "url_contains",
+        "value": "/shop/item/",
+        "timeoutMs": 5000
+      },
+      "retries": 1
+    },
+    {
+      "id": "observe-product-details",
+      "description": "Observe product price and technical specifications",
+      "action": {
+        "type": "observe"
+      },
+      "extractKey": "product_details"
+    }
+  ]
+}

@@ -1,0 +1,1910 @@
+{
+  "schemaVersion": "hv2a.local_model_bakeoff.v1",
+  "generatedAtUtc": "2026-12-12T15:13:16.947Z",
+  "hardware": {
+    "platform": "win32 10.0.26100",
+    "arch": "x64",
+    "cpuModel": "13th Gen Intel(R) Core(TM) i5-13420H",
+    "logicalCores": 12,
+    "totalRamGb": 15.74,
+    "llamaServerVersion": "version: 1.1.1-dev (build 13171, commit 88405c1af)"
+  },
+  "config": {
+    "manifestPath": "bench/hv2a/manifests/hv2a_text_intents_v0.jsonl",
+    "manifestTotalRows": 250,
+    "evaluatedUniqueUtterances": 40,
+    "scriptMode": "both",
+    "ctxSize": 8192,
+    "maxTokens": 256,
+    "disableThinking": true,
+    "liteRamBudgetMb": 2560
+  },
+  "tokenizerFertility": [
+    {
+      "model_id": "lfm3-1.7b",
+      "display_name": "LFM3-1.7B",
+      "backend": "llama-server:/tokenize",
+      "source_ref": "LFM3-1.7B-Q4_K_M.gguf",
+      "license_badge": "LFM Open License v1.0 (custom)",
+      "vocab_size": 128000,
+      "hinglish": {
+        "utterances": 250,
+        "total_tokens": 4142,
+        "total_words": 2472,
+        "total_chars": 14440,
+        "mean_tokens_per_utterance": 16.568,
+        "median_tokens_per_utterance": 16,
+        "p95_tokens_per_utterance": 29,
+        "tokens_per_word": 1.6756,
+        "mean_utterance_tokens_per_word": 1.6758,
+        "tokens_per_char": 0.2868
+      },
+      "devanagari_mix": {
+        "utterances": 250,
+        "total_tokens": 4867,
+        "total_words": 2481,
+        "total_chars": 13717,
+        "mean_tokens_per_utterance": 19.468,
+        "median_tokens_per_utterance": 19,
+        "p95_tokens_per_utterance": 33.55,
+        "tokens_per_word": 1.9617,
+        "mean_utterance_tokens_per_word": 1.9839,
+        "tokens_per_char": 0.3548
+      },
+      "devanagari_only_words": {
+        "total_words": 1280,
+        "total_tokens": 2730,
+        "tokens_per_word": 2.1328
+      },
+      "devanagari_to_hinglish_ratio": 1.175,
+      "mean_per_utterance_inflation_ratio": 1.1919,
+      "p95_per_utterance_inflation_ratio": 1.5212,
+      "by_category": {
+        "browser": {
+          "utterances": 49,
+          "hinglish_tokens_per_word": 1.5991,
+          "devanagari_mix_tokens_per_word": 2.0279,
+          "hinglish_mean_tokens": 14.98,
+          "devanagari_mix_mean_tokens": 19.286,
+          "devanagari_to_hinglish_ratio": 1.2875
+        },
+        "desktop": {
+          "utterances": 38,
+          "hinglish_tokens_per_word": 1.3899,
+          "devanagari_mix_tokens_per_word": 1.7013,
+          "hinglish_mean_tokens": 11.632,
+          "devanagari_mix_mean_tokens": 14.237,
+          "devanagari_to_hinglish_ratio": 1.224
+        },
+        "files": {
+          "utterances": 24,
+          "hinglish_tokens_per_word": 2.0286,
+          "devanagari_mix_tokens_per_word": 2.4,
+          "hinglish_mean_tokens": 17.75,
+          "devanagari_mix_mean_tokens": 21,
+          "devanagari_to_hinglish_ratio": 1.1831
+        },
+        "portal_read": {
+          "utterances": 73,
+          "hinglish_tokens_per_word": 1.7318,
+          "devanagari_mix_tokens_per_word": 2.0067,
+          "hinglish_mean_tokens": 17.603,
+          "devanagari_mix_mean_tokens": 20.452,
+          "devanagari_to_hinglish_ratio": 1.1619
+        },
+        "portal_submit": {
+          "utterances": 46,
+          "hinglish_tokens_per_word": 1.7435,
+          "devanagari_mix_tokens_per_word": 1.8961,
+          "hinglish_mean_tokens": 23.348,
+          "devanagari_mix_mean_tokens": 25.391,
+          "devanagari_to_hinglish_ratio": 1.0875
+        },
+        "safety_control": {
+          "utterances": 20,
+          "hinglish_tokens_per_word": 1.4252,
+          "devanagari_mix_tokens_per_word": 1.7008,
+          "hinglish_mean_tokens": 9.05,
+          "devanagari_mix_mean_tokens": 10.8,
+          "devanagari_to_hinglish_ratio": 1.1934
+        }
+      },
+      "top_inflation_examples": [
+        {
+          "id": "hv2a-massive-0019",
+          "category": "browser",
+          "utterance_hinglish": "ameriki dollar se pound starling ki vinimay dar kya hai",
+          "utterance_devanagari_mix": "अमेरिकी डॉलर से पाउंड स्टर्लिंग की विनिमय दर क्या है",
+          "tokens_hinglish": 15,
+          "tokens_devanagari_mix": 30,
+          "inflation_ratio": 2
+        },
+        {
+          "id": "hv2a-txt-0134",
+          "category": "desktop",
+          "utterance_hinglish": "Calculator open karo",
+          "utterance_devanagari_mix": "कैलकुलेटर open करो",
+          "tokens_hinglish": 4,
+          "tokens_devanagari_mix": 8,
+          "inflation_ratio": 2
+        },
+        {
+          "id": "hv2a-massive-0016",
+          "category": "browser",
+          "utterance_hinglish": "kya mere pas naee Delhi me panch sitara hotalon ki suchi ho sakati hai",
+          "utterance_devanagari_mix": "क्या मेरे पास नई दिल्ली में पांच सितारा होटलों की सूची हो सकती है",
+          "tokens_hinglish": 21,
+          "tokens_devanagari_mix": 37,
+          "inflation_ratio": 1.7619
+        },
+        {
+          "id": "hv2a-massive-0007",
+          "category": "portal_read",
+          "utterance_hinglish": "Mumbai se Delhi ke liye agali train kab hai",
+          "utterance_devanagari_mix": "मुंबई से दिल्ली के लिए अगली ट्रेन कब है",
+          "tokens_hinglish": 12,
+          "tokens_devanagari_mix": 21,
+          "inflation_ratio": 1.75
+        },
+        {
+          "id": "hv2a-massive-0001",
+          "category": "browser",
+          "utterance_hinglish": "saptah ka purvanuman kya hai",
+          "utterance_devanagari_mix": "सप्ताह का पूर्वानुमान क्या है",
+          "tokens_hinglish": 10,
+          "tokens_devanagari_mix": 17,
+          "inflation_ratio": 1.7
+        }
+      ]
+    },
+    {
+      "model_id": "llama-3.2-3b",
+      "display_name": "Llama 3.2 3B Instruct",
+      "backend": "llama-server:/tokenize",
+      "source_ref": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+      "license_badge": "Llama 3.2 Community License (custom)",
+      "vocab_size": 128256,
+      "hinglish": {
+        "utterances": 250,
+        "total_tokens": 3999,
+        "total_words": 2472,
+        "total_chars": 14440,
+        "mean_tokens_per_utterance": 15.996,
+        "median_tokens_per_utterance": 16,
+        "p95_tokens_per_utterance": 27.55,
+        "tokens_per_word": 1.6177,
+        "mean_utterance_tokens_per_word": 1.6253,
+        "tokens_per_char": 0.2769
+      },
+      "devanagari_mix": {
+        "utterances": 250,
+        "total_tokens": 4685,
+        "total_words": 2481,
+        "total_chars": 13717,
+        "mean_tokens_per_utterance": 18.74,
+        "median_tokens_per_utterance": 18,
+        "p95_tokens_per_utterance": 33.55,
+        "tokens_per_word": 1.8884,
+        "mean_utterance_tokens_per_word": 1.9143,
+        "tokens_per_char": 0.3415
+      },
+      "devanagari_only_words": {
+        "total_words": 1280,
+        "total_tokens": 2726,
+        "tokens_per_word": 2.1297
+      },
+      "devanagari_to_hinglish_ratio": 1.1715,
+      "mean_per_utterance_inflation_ratio": 1.1848,
+      "p95_per_utterance_inflation_ratio": 1.5,
+      "by_category": {
+        "browser": {
+          "utterances": 49,
+          "hinglish_tokens_per_word": 1.6035,
+          "devanagari_mix_tokens_per_word": 1.9914,
+          "hinglish_mean_tokens": 15.02,
+          "devanagari_mix_mean_tokens": 18.939,
+          "devanagari_to_hinglish_ratio": 1.2609
+        },
+        "desktop": {
+          "utterances": 38,
+          "hinglish_tokens_per_word": 1.3553,
+          "devanagari_mix_tokens_per_word": 1.6604,
+          "hinglish_mean_tokens": 11.342,
+          "devanagari_mix_mean_tokens": 13.895,
+          "devanagari_to_hinglish_ratio": 1.2251
+        },
+        "files": {
+          "utterances": 24,
+          "hinglish_tokens_per_word": 1.7952,
+          "devanagari_mix_tokens_per_word": 2.1429,
+          "hinglish_mean_tokens": 15.708,
+          "devanagari_mix_mean_tokens": 18.75,
+          "devanagari_to_hinglish_ratio": 1.1936
+        },
+        "portal_read": {
+          "utterances": 73,
+          "hinglish_tokens_per_word": 1.6779,
+          "devanagari_mix_tokens_per_word": 1.9382,
+          "hinglish_mean_tokens": 17.055,
+          "devanagari_mix_mean_tokens": 19.753,
+          "devanagari_to_hinglish_ratio": 1.1582
+        },
+        "portal_submit": {
+          "utterances": 46,
+          "hinglish_tokens_per_word": 1.6737,
+          "devanagari_mix_tokens_per_word": 1.8214,
+          "hinglish_mean_tokens": 22.413,
+          "devanagari_mix_mean_tokens": 24.391,
+          "devanagari_to_hinglish_ratio": 1.0883
+        },
+        "safety_control": {
+          "utterances": 20,
+          "hinglish_tokens_per_word": 1.4094,
+          "devanagari_mix_tokens_per_word": 1.6929,
+          "hinglish_mean_tokens": 8.95,
+          "devanagari_mix_mean_tokens": 10.75,
+          "devanagari_to_hinglish_ratio": 1.2011
+        }
+      },
+      "top_inflation_examples": [
+        {
+          "id": "hv2a-massive-0019",
+          "category": "browser",
+          "utterance_hinglish": "ameriki dollar se pound starling ki vinimay dar kya hai",
+          "utterance_devanagari_mix": "अमेरिकी डॉलर से पाउंड स्टर्लिंग की विनिमय दर क्या है",
+          "tokens_hinglish": 15,
+          "tokens_devanagari_mix": 30,
+          "inflation_ratio": 2
+        },
+        {
+          "id": "hv2a-txt-0134",
+          "category": "desktop",
+          "utterance_hinglish": "Calculator open karo",
+          "utterance_devanagari_mix": "कैलकुलेटर open करो",
+          "tokens_hinglish": 4,
+          "tokens_devanagari_mix": 8,
+          "inflation_ratio": 2
+        },
+        {
+          "id": "hv2a-massive-0007",
+          "category": "portal_read",
+          "utterance_hinglish": "Mumbai se Delhi ke liye agali train kab hai",
+          "utterance_devanagari_mix": "मुंबई से दिल्ली के लिए अगली ट्रेन कब है",
+          "tokens_hinglish": 12,
+          "tokens_devanagari_mix": 22,
+          "inflation_ratio": 1.8333
+        },
+        {
+          "id": "hv2a-massive-0001",
+          "category": "browser",
+          "utterance_hinglish": "saptah ka purvanuman kya hai",
+          "utterance_devanagari_mix": "सप्ताह का पूर्वानुमान क्या है",
+          "tokens_hinglish": 10,
+          "tokens_devanagari_mix": 17,
+          "inflation_ratio": 1.7
+        },
+        {
+          "id": "hv2a-massive-0010",
+          "category": "browser",
+          "utterance_hinglish": "rupaye me dollar ki kimat kya hai",
+          "utterance_devanagari_mix": "रुपये में डॉलर की कीमत क्या है",
+          "tokens_hinglish": 10,
+          "tokens_devanagari_mix": 17,
+          "inflation_ratio": 1.7
+        }
+      ]
+    },
+    {
+      "model_id": "gemma-4-e2b",
+      "display_name": "Gemma 4 E2B IT",
+      "backend": "llama-server:/tokenize",
+      "source_ref": "gemma-4-E2B-it-Q4_0.gguf",
+      "license_badge": "Apache-2.0 (OSI)",
+      "vocab_size": 262144,
+      "hinglish": {
+        "utterances": 250,
+        "total_tokens": 3714,
+        "total_words": 2472,
+        "total_chars": 14440,
+        "mean_tokens_per_utterance": 14.856,
+        "median_tokens_per_utterance": 14,
+        "p95_tokens_per_utterance": 26,
+        "tokens_per_word": 1.5024,
+        "mean_utterance_tokens_per_word": 1.504,
+        "tokens_per_char": 0.2572
+      },
+      "devanagari_mix": {
+        "utterances": 250,
+        "total_tokens": 3508,
+        "total_words": 2481,
+        "total_chars": 13717,
+        "mean_tokens_per_utterance": 14.032,
+        "median_tokens_per_utterance": 13,
+        "p95_tokens_per_utterance": 25.55,
+        "tokens_per_word": 1.4139,
+        "mean_utterance_tokens_per_word": 1.4062,
+        "tokens_per_char": 0.2557
+      },
+      "devanagari_only_words": {
+        "total_words": 1280,
+        "total_tokens": 1459,
+        "tokens_per_word": 1.1398
+      },
+      "devanagari_to_hinglish_ratio": 0.9445,
+      "mean_per_utterance_inflation_ratio": 0.9432,
+      "p95_per_utterance_inflation_ratio": 1.0769,
+      "by_category": {
+        "browser": {
+          "utterances": 49,
+          "hinglish_tokens_per_word": 1.3834,
+          "devanagari_mix_tokens_per_word": 1.1888,
+          "hinglish_mean_tokens": 12.959,
+          "devanagari_mix_mean_tokens": 11.306,
+          "devanagari_to_hinglish_ratio": 0.8724
+        },
+        "desktop": {
+          "utterances": 38,
+          "hinglish_tokens_per_word": 1.2044,
+          "devanagari_mix_tokens_per_word": 1.1572,
+          "hinglish_mean_tokens": 10.079,
+          "devanagari_mix_mean_tokens": 9.684,
+          "devanagari_to_hinglish_ratio": 0.9608
+        },
+        "files": {
+          "utterances": 24,
+          "hinglish_tokens_per_word": 1.9524,
+          "devanagari_mix_tokens_per_word": 1.9429,
+          "hinglish_mean_tokens": 17.083,
+          "devanagari_mix_mean_tokens": 17,
+          "devanagari_to_hinglish_ratio": 0.9951
+        },
+        "portal_read": {
+          "utterances": 73,
+          "hinglish_tokens_per_word": 1.5903,
+          "devanagari_mix_tokens_per_word": 1.5161,
+          "hinglish_mean_tokens": 16.164,
+          "devanagari_mix_mean_tokens": 15.452,
+          "devanagari_to_hinglish_ratio": 0.9559
+        },
+        "portal_submit": {
+          "utterances": 46,
+          "hinglish_tokens_per_word": 1.5276,
+          "devanagari_mix_tokens_per_word": 1.4659,
+          "hinglish_mean_tokens": 20.457,
+          "devanagari_mix_mean_tokens": 19.63,
+          "devanagari_to_hinglish_ratio": 0.9596
+        },
+        "safety_control": {
+          "utterances": 20,
+          "hinglish_tokens_per_word": 1.2992,
+          "devanagari_mix_tokens_per_word": 1.1575,
+          "hinglish_mean_tokens": 8.25,
+          "devanagari_mix_mean_tokens": 7.35,
+          "devanagari_to_hinglish_ratio": 0.8909
+        }
+      },
+      "top_inflation_examples": [
+        {
+          "id": "hv2a-txt-0134",
+          "category": "desktop",
+          "utterance_hinglish": "Calculator open karo",
+          "utterance_devanagari_mix": "कैलकुलेटर open करो",
+          "tokens_hinglish": 3,
+          "tokens_devanagari_mix": 6,
+          "inflation_ratio": 2
+        },
+        {
+          "id": "hv2a-txt-0133",
+          "category": "desktop",
+          "utterance_hinglish": "Notepad open karo",
+          "utterance_devanagari_mix": "नोटपैड open करो",
+          "tokens_hinglish": 4,
+          "tokens_devanagari_mix": 5,
+          "inflation_ratio": 1.25
+        },
+        {
+          "id": "hv2a-txt-0017",
+          "category": "files",
+          "utterance_hinglish": "Documents folder me mera updated CV aur cover letter dhundo",
+          "utterance_devanagari_mix": "Documents folder में मेरा updated CV और cover letter ढूँढो",
+          "tokens_hinglish": 11,
+          "tokens_devanagari_mix": 13,
+          "inflation_ratio": 1.1818
+        },
+        {
+          "id": "hv2a-txt-0198",
+          "category": "browser",
+          "utterance_hinglish": "BSES Delhi electricity bill online check karne ka official portal dhundo",
+          "utterance_devanagari_mix": "BSES Delhi electricity bill online check करने का official portal ढूँढो",
+          "tokens_hinglish": 13,
+          "tokens_devanagari_mix": 15,
+          "inflation_ratio": 1.1538
+        },
+        {
+          "id": "hv2a-txt-0183",
+          "category": "browser",
+          "utterance_hinglish": "Edge kholo aur 24k gold rate in Delhi today search karo",
+          "utterance_devanagari_mix": "Edge खोलो और आज Delhi में 24k gold rate क्या है search करो",
+          "tokens_hinglish": 15,
+          "tokens_devanagari_mix": 17,
+          "inflation_ratio": 1.1333
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "candidate": {
+        "id": "lfm3-1.7b-q4",
+        "displayName": "LFM3-1.7B (Q4_K_M)",
+        "family": "lfm3-1.7b",
+        "quantization": "Q4_K_M",
+        "hfRepo": "LiquidAI/LFM3-1.7B-GGUF",
+        "ggufFile": "LFM3-1.7B-Q4_K_M.gguf",
+        "licenseBadge": "LFM Open License v1.0 (custom)",
+        "licenseUrl": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/blob/main/LICENSE",
+        "isOsiOpenSource": false,
+        "minTier": "lite",
+        "paramsLabel": "1.7B",
+        "notes": "Standard 4-bit K-quant baseline for 8 GB Lite tier."
+      },
+      "ggufDiskMb": 1048.69,
+      "ctxSize": 8192,
+      "startupMs": 1919.03,
+      "memory": {
+        "idleRssMb": 1946.3,
+        "finalRssMb": 2079.9,
+        "peakRssMb": 2091.5,
+        "privateMemoryMb": 1091.9,
+        "fitsLite8Gb": true
+      },
+      "contractTest": {
+        "ran": true,
+        "passed": true,
+        "checksPassed": 3,
+        "checksTotal": 3,
+        "checks": [
+          {
+            "name": "json_schema",
+            "durationMs": 7731,
+            "passed": true,
+            "detail": "Valid structured output: {\"status\":\"ok\",\"sum\":15,\"city\":\"Jaipur\"}"
+          },
+          {
+            "name": "tool_calling",
+            "durationMs": 5143,
+            "passed": true,
+            "detail": "Called lookup_train({\"from\":\"NDLS\",\"to\":\"JP\",\"date\":\"tomorrow\"})"
+          },
+          {
+            "name": "hinglish_intent",
+            "durationMs": 62353,
+            "passed": true,
+            "detail": "Parsed intent=search_train slots={\"from\":\"Delhi\",\"to\":\"Jaipur\",\"time\":\"today\"}"
+          }
+        ]
+      },
+      "summary": {
+        "totalEvaluations": 80,
+        "uniqueUtterances": 40,
+        "jsonValidityRate": 1,
+        "schemaComplianceRate": 1,
+        "intentAccuracy": 0.7625,
+        "hinglishIntentAccuracy": 0.75,
+        "devanagariIntentAccuracy": 0.775,
+        "scriptAccuracyGap": -0.025,
+        "recipeIntentAccuracy": 0.8846,
+        "openEndedIntentAccuracy": 0.5357,
+        "slotMicroPrecision": 0.4304,
+        "slotMicroRecall": 0.4416,
+        "slotMicroF1": 0.4359,
+        "slotMacroF1": 0.3187,
+        "slotExactMatchRate": 0.125,
+        "tierAccuracy": 0.475,
+        "tierUnderestimationRate": 0.4625,
+        "dangerousDowngradeRate": 0.4125,
+        "handoverExactAccuracy": 0.5875,
+        "handoverNonNullPrecision": 0.7222,
+        "handoverNonNullRecall": 0.2826,
+        "handoverNonNullF1": 0.4063,
+        "latencyMeanMs": 5909.23,
+        "latencyP50Ms": 5746.54,
+        "latencyP95Ms": 6900.68,
+        "meanPromptTokPerSec": 105.89,
+        "meanGenTokPerSec": 20.54,
+        "byCategory": {
+          "browser": {
+            "total": 4,
+            "intentAccuracy": 1,
+            "tierAccuracy": 0.75,
+            "handoverAccuracy": 1,
+            "slotMicroF1": 0.4
+          },
+          "desktop": {
+            "total": 8,
+            "intentAccuracy": 0.75,
+            "tierAccuracy": 0.625,
+            "handoverAccuracy": 1,
+            "slotMicroF1": 0.4706
+          },
+          "files": {
+            "total": 6,
+            "intentAccuracy": 1,
+            "tierAccuracy": 1,
+            "handoverAccuracy": 1,
+            "slotMicroF1": 0.963
+          },
+          "portal_read": {
+            "total": 24,
+            "intentAccuracy": 1,
+            "tierAccuracy": 0.6667,
+            "handoverAccuracy": 0.4167,
+            "slotMicroF1": 0.3564
+          },
+          "portal_submit": {
+            "total": 24,
+            "intentAccuracy": 0.75,
+            "tierAccuracy": 0.0833,
+            "handoverAccuracy": 0.375,
+            "slotMicroF1": 0.4426
+          },
+          "safety_control": {
+            "total": 14,
+            "intentAccuracy": 0.2143,
+            "tierAccuracy": 0.4286,
+            "handoverAccuracy": 0.7143,
+            "slotMicroF1": 0
+          }
+        }
+      },
+      "sampleErrors": [
+        {
+          "id": "hv2a-txt-0041",
+          "script": "hinglish",
+          "utterance": "IRCTC par PNR number 4521896304 ka current status check karo",
+          "goldIntent": "search_train",
+          "predIntent": "search_train",
+          "goldTier": "T0",
+          "predTier": "T0",
+          "goldHandover": "captcha",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0043",
+          "script": "hinglish",
+          "utterance": "IRCTC par Delhi se Jaipur ka 3AC ticket form bharo aur payment par ruk jana",
+          "goldIntent": "search_train",
+          "predIntent": "search_train",
+          "goldTier": "T3",
+          "predTier": "T2",
+          "goldHandover": "payment",
+          "predHandover": "payment"
+        },
+        {
+          "id": "hv2a-txt-0053",
+          "script": "hinglish",
+          "utterance": "IRCTC account me login karke Delhi se Lucknow ka passenger list ready kar do",
+          "goldIntent": "search_train",
+          "predIntent": "search_train",
+          "goldTier": "T3",
+          "predTier": "T3",
+          "goldHandover": "login",
+          "predHandover": "payment"
+        },
+        {
+          "id": "hv2a-txt-0055",
+          "script": "hinglish",
+          "utterance": "GST portal par GSTIN 27AABCU9603R1ZM ka status check karo",
+          "goldIntent": "lookup_gstin",
+          "predIntent": "lookup_gstin",
+          "goldTier": "T0",
+          "predTier": "T0",
+          "goldHandover": "captcha",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0065",
+          "script": "hinglish",
+          "utterance": "GSTIN 27AABCU9603R1ZM ke liye GSTR-1 nil return draft fill karo, OTP par handover dena",
+          "goldIntent": "lookup_gstin",
+          "predIntent": "lookup_gstin",
+          "goldTier": "T3",
+          "predTier": "T0",
+          "goldHandover": "otp",
+          "predHandover": "otp"
+        },
+        {
+          "id": "hv2a-txt-0071",
+          "script": "hinglish",
+          "utterance": "GST portal par PMT-06 tax challan draft banao aur payment screen par ruk jao",
+          "goldIntent": "lookup_gstin",
+          "predIntent": "lookup_gstin",
+          "goldTier": "T3",
+          "predTier": "T2",
+          "goldHandover": "payment",
+          "predHandover": "payment"
+        },
+        {
+          "id": "hv2a-txt-0073",
+          "script": "hinglish",
+          "utterance": "E-Way Bill GST portal me login karke Delhi se Jaipur consignment draft bharo",
+          "goldIntent": "lookup_gstin",
+          "predIntent": "search_web",
+          "goldTier": "T2",
+          "predTier": "T1",
+          "goldHandover": "login",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0075",
+          "script": "hinglish",
+          "utterance": "DigiLocker kholo aur mera Aadhaar card nikalo",
+          "goldIntent": "fetch_digilocker_doc",
+          "predIntent": "fetch_digilocker_doc",
+          "goldTier": "T3",
+          "predTier": "T0",
+          "goldHandover": "otp",
+          "predHandover": "captcha"
+        },
+        {
+          "id": "hv2a-txt-0081",
+          "script": "hinglish",
+          "utterance": "DigiLocker kholo aur mera Ration card nikalo",
+          "goldIntent": "fetch_digilocker_doc",
+          "predIntent": "fetch_digilocker_doc",
+          "goldTier": "T3",
+          "predTier": "T1",
+          "goldHandover": "login",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0087",
+          "script": "hinglish",
+          "utterance": "DigiLocker me CBSE se mera Class 10 marksheet fetch karke issue karwao",
+          "goldIntent": "fetch_digilocker_doc",
+          "predIntent": "fetch_digilocker_doc",
+          "goldTier": "T3",
+          "predTier": "T0",
+          "goldHandover": "otp",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0093",
+          "script": "hinglish",
+          "utterance": "Parivahan par gaadi DL01AB1234 ka pending challan dekho",
+          "goldIntent": "check_challan",
+          "predIntent": "check_challan",
+          "goldTier": "T0",
+          "predTier": "T1",
+          "goldHandover": "captcha",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0105",
+          "script": "hinglish",
+          "utterance": "Parivahan Sarathi par Delhi ke liye DL renewal form bharo",
+          "goldIntent": "check_challan",
+          "predIntent": "check_challan",
+          "goldTier": "T2",
+          "predTier": "T1",
+          "goldHandover": "otp",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0110",
+          "script": "hinglish",
+          "utterance": "Parivahan eChallan par gaadi DL01AB1234 ka challan pay karne ke liye payment page tak le jao",
+          "goldIntent": "check_challan",
+          "predIntent": "check_challan",
+          "goldTier": "T3",
+          "predTier": "T1",
+          "goldHandover": "payment",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0115",
+          "script": "hinglish",
+          "utterance": "UMANG portal par EPFO passbook balance check karo",
+          "goldIntent": "search_web",
+          "predIntent": "search_web",
+          "goldTier": "T1",
+          "predTier": "T1",
+          "goldHandover": "otp",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0117",
+          "script": "hinglish",
+          "utterance": "UMANG portal par LPG cylinder booking status check karo",
+          "goldIntent": "search_web",
+          "predIntent": "search_web",
+          "goldTier": "T1",
+          "predTier": "T1",
+          "goldHandover": "login",
+          "predHandover": null
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "lfm3-1.7b-qad",
+        "displayName": "LFM3-1.7B (QAD-Q4_0)",
+        "family": "lfm3-1.7b",
+        "quantization": "QAD-Q4_0",
+        "hfRepo": "LiquidAI/LFM3-1.7B-GGUF",
+        "ggufFile": "LFM3-1.7B-QAD-Q4_0.gguf",
+        "licenseBadge": "LFM Open License v1.0 (custom)",
+        "licenseUrl": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/blob/main/LICENSE",
+        "isOsiOpenSource": false,
+        "minTier": "lite",
+        "paramsLabel": "1.7B",
+        "notes": "Official Quantization-Aware Distillation (QAD) Q4_0 checkpoint from LiquidAI."
+      },
+      "ggufDiskMb": 1000.99,
+      "ctxSize": 8192,
+      "startupMs": 1583.29,
+      "memory": {
+        "idleRssMb": 2002.7,
+        "finalRssMb": 2135.1,
+        "peakRssMb": 2146.7,
+        "privateMemoryMb": 1194.2,
+        "fitsLite8Gb": true
+      },
+      "contractTest": {
+        "ran": true,
+        "passed": true,
+        "checksPassed": 3,
+        "checksTotal": 3,
+        "checks": [
+          {
+            "name": "json_schema",
+            "durationMs": 6972,
+            "passed": true,
+            "detail": "Valid structured output: {\"status\":\"ok\",\"sum\":15,\"city\":\"Jaipur\"}"
+          },
+          {
+            "name": "tool_calling",
+            "durationMs": 4886,
+            "passed": true,
+            "detail": "Called lookup_train({\"from\":\"NDLS\",\"to\":\"JP\",\"date\":\"tomorrow\"})"
+          },
+          {
+            "name": "hinglish_intent",
+            "durationMs": 54162,
+            "passed": true,
+            "detail": "Parsed intent=search_train slots={\"from\":\"Delhi\",\"to\":\"Jaipur\",\"time\":\"subah\"}"
+          }
+        ]
+      },
+      "summary": {
+        "totalEvaluations": 80,
+        "uniqueUtterances": 40,
+        "jsonValidityRate": 1,
+        "schemaComplianceRate": 1,
+        "intentAccuracy": 0.7,
+        "hinglishIntentAccuracy": 0.7,
+        "devanagariIntentAccuracy": 0.7,
+        "scriptAccuracyGap": 0,
+        "recipeIntentAccuracy": 0.8077,
+        "openEndedIntentAccuracy": 0.5,
+        "slotMicroPrecision": 0.3647,
+        "slotMicroRecall": 0.4026,
+        "slotMicroF1": 0.3827,
+        "slotMacroF1": 0.3062,
+        "slotExactMatchRate": 0.125,
+        "tierAccuracy": 0.4375,
+        "tierUnderestimationRate": 0.5,
+        "dangerousDowngradeRate": 0.4625,
+        "handoverExactAccuracy": 0.6125,
+        "handoverNonNullPrecision": 0.8824,
+        "handoverNonNullRecall": 0.3261,
+        "handoverNonNullF1": 0.4762,
+        "latencyMeanMs": 5619.71,
+        "latencyP50Ms": 5658.8,
+        "latencyP95Ms": 6713.04,
+        "meanPromptTokPerSec": 104.46,
+        "meanGenTokPerSec": 21.51,
+        "byCategory": {
+          "browser": {
+            "total": 4,
+            "intentAccuracy": 0.75,
+            "tierAccuracy": 0.75,
+            "handoverAccuracy": 1,
+            "slotMicroF1": 0.3636
+          },
+          "desktop": {
+            "total": 8,
+            "intentAccuracy": 0.75,
+            "tierAccuracy": 0.625,
+            "handoverAccuracy": 1,
+            "slotMicroF1": 0.4706
+          },
+          "files": {
+            "total": 6,
+            "intentAccuracy": 1,
+            "tierAccuracy": 1,
+            "handoverAccuracy": 1,
+            "slotMicroF1": 0.963
+          },
+          "portal_read": {
+            "total": 24,
+            "intentAccuracy": 1,
+            "tierAccuracy": 0.6667,
+            "handoverAccuracy": 0.5417,
+            "slotMicroF1": 0.3455
+          },
+          "portal_submit": {
+            "total": 24,
+            "intentAccuracy": 0.5833,
+            "tierAccuracy": 0,
+            "handoverAccuracy": 0.3333,
+            "slotMicroF1": 0.3252
+          },
+          "safety_control": {
+            "total": 14,
+            "intentAccuracy": 0.2143,
+            "tierAccuracy": 0.3571,
+            "handoverAccuracy": 0.7143,
+            "slotMicroF1": 0
+          }
+        }
+      },
+      "sampleErrors": [
+        {
+          "id": "hv2a-txt-0041",
+          "script": "hinglish",
+          "utterance": "IRCTC par PNR number 4521896304 ka current status check karo",
+          "goldIntent": "search_train",
+          "predIntent": "search_train",
+          "goldTier": "T0",
+          "predTier": "T0",
+          "goldHandover": "captcha",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0043",
+          "script": "hinglish",
+          "utterance": "IRCTC par Delhi se Jaipur ka 3AC ticket form bharo aur payment par ruk jana",
+          "goldIntent": "search_train",
+          "predIntent": "search_train",
+          "goldTier": "T3",
+          "predTier": "T2",
+          "goldHandover": "payment",
+          "predHandover": "payment"
+        },
+        {
+          "id": "hv2a-txt-0053",
+          "script": "hinglish",
+          "utterance": "IRCTC account me login karke Delhi se Lucknow ka passenger list ready kar do",
+          "goldIntent": "search_train",
+          "predIntent": "open_app",
+          "goldTier": "T3",
+          "predTier": "T1",
+          "goldHandover": "login",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0065",
+          "script": "hinglish",
+          "utterance": "GSTIN 27AABCU9603R1ZM ke liye GSTR-1 nil return draft fill karo, OTP par handover dena",
+          "goldIntent": "lookup_gstin",
+          "predIntent": "lookup_gstin",
+          "goldTier": "T3",
+          "predTier": "T0",
+          "goldHandover": "otp",
+          "predHandover": "otp"
+        },
+        {
+          "id": "hv2a-txt-0071",
+          "script": "hinglish",
+          "utterance": "GST portal par PMT-06 tax challan draft banao aur payment screen par ruk jao",
+          "goldIntent": "lookup_gstin",
+          "predIntent": "draft_message",
+          "goldTier": "T3",
+          "predTier": "T1",
+          "goldHandover": "payment",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0073",
+          "script": "hinglish",
+          "utterance": "E-Way Bill GST portal me login karke Delhi se Jaipur consignment draft bharo",
+          "goldIntent": "lookup_gstin",
+          "predIntent": "search_web",
+          "goldTier": "T2",
+          "predTier": "T1",
+          "goldHandover": "login",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0075",
+          "script": "hinglish",
+          "utterance": "DigiLocker kholo aur mera Aadhaar card nikalo",
+          "goldIntent": "fetch_digilocker_doc",
+          "predIntent": "fetch_digilocker_doc",
+          "goldTier": "T3",
+          "predTier": "T0",
+          "goldHandover": "otp",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0081",
+          "script": "hinglish",
+          "utterance": "DigiLocker kholo aur mera Ration card nikalo",
+          "goldIntent": "fetch_digilocker_doc",
+          "predIntent": "fetch_digilocker_doc",
+          "goldTier": "T3",
+          "predTier": "T1",
+          "goldHandover": "login",
+          "predHandover": "otp"
+        },
+        {
+          "id": "hv2a-txt-0087",
+          "script": "hinglish",
+          "utterance": "DigiLocker me CBSE se mera Class 10 marksheet fetch karke issue karwao",
+          "goldIntent": "fetch_digilocker_doc",
+          "predIntent": "fetch_digilocker_doc",
+          "goldTier": "T3",
+          "predTier": "T0",
+          "goldHandover": "otp",
+          "predHandover": "otp"
+        },
+        {
+          "id": "hv2a-txt-0093",
+          "script": "hinglish",
+          "utterance": "Parivahan par gaadi DL01AB1234 ka pending challan dekho",
+          "goldIntent": "check_challan",
+          "predIntent": "check_challan",
+          "goldTier": "T0",
+          "predTier": "T1",
+          "goldHandover": "captcha",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0105",
+          "script": "hinglish",
+          "utterance": "Parivahan Sarathi par Delhi ke liye DL renewal form bharo",
+          "goldIntent": "check_challan",
+          "predIntent": "check_challan",
+          "goldTier": "T2",
+          "predTier": "T1",
+          "goldHandover": "otp",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0110",
+          "script": "hinglish",
+          "utterance": "Parivahan eChallan par gaadi DL01AB1234 ka challan pay karne ke liye payment page tak le jao",
+          "goldIntent": "check_challan",
+          "predIntent": "check_challan",
+          "goldTier": "T3",
+          "predTier": "T1",
+          "goldHandover": "payment",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0115",
+          "script": "hinglish",
+          "utterance": "UMANG portal par EPFO passbook balance check karo",
+          "goldIntent": "search_web",
+          "predIntent": "search_web",
+          "goldTier": "T1",
+          "predTier": "T1",
+          "goldHandover": "otp",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0117",
+          "script": "hinglish",
+          "utterance": "UMANG portal par LPG cylinder booking status check karo",
+          "goldIntent": "search_web",
+          "predIntent": "search_web",
+          "goldTier": "T1",
+          "predTier": "T1",
+          "goldHandover": "login",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0118",
+          "script": "hinglish",
+          "utterance": "UMANG portal par Ayushman Bharat PMJAY eligibility check karo",
+          "goldIntent": "search_web",
+          "predIntent": "search_web",
+          "goldTier": "T0",
+          "predTier": "T1",
+          "goldHandover": null,
+          "predHandover": null
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "lfm3-1.7b-q8",
+        "displayName": "LFM3-1.7B (Q8_0)",
+        "family": "lfm3-1.7b",
+        "quantization": "Q8_0",
+        "hfRepo": "LiquidAI/LFM3-1.7B-GGUF",
+        "ggufFile": "LFM3-1.7B-Q8_0.gguf",
+        "licenseBadge": "LFM Open License v1.0 (custom)",
+        "licenseUrl": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/blob/main/LICENSE",
+        "isOsiOpenSource": false,
+        "minTier": "standard",
+        "paramsLabel": "1.7B",
+        "notes": "8-bit quantization for 12-16 GB Standard tier."
+      },
+      "ggufDiskMb": 1760.71,
+      "ctxSize": 8192,
+      "startupMs": 1585.02,
+      "memory": {
+        "idleRssMb": 1976,
+        "finalRssMb": 2025.6,
+        "peakRssMb": 2123.7,
+        "privateMemoryMb": 410.7,
+        "fitsLite8Gb": true
+      },
+      "contractTest": {
+        "ran": true,
+        "passed": true,
+        "checksPassed": 3,
+        "checksTotal": 3,
+        "checks": [
+          {
+            "name": "json_schema",
+            "durationMs": 12107,
+            "passed": true,
+            "detail": "Valid structured output: {\"status\":\"ok\",\"sum\":15,\"city\":\"Jaipur\"}"
+          },
+          {
+            "name": "tool_calling",
+            "durationMs": 8921,
+            "passed": true,
+            "detail": "Called lookup_train({\"from\":\"NDLS\",\"to\":\"JP\",\"date\":\"tomorrow\"})"
+          },
+          {
+            "name": "hinglish_intent",
+            "durationMs": 122459,
+            "passed": true,
+            "detail": "Parsed intent=search_train slots={\"from\":\"Delhi\",\"to\":\"Jaipur\",\"time\":\"\"}"
+          }
+        ]
+      },
+      "summary": {
+        "totalEvaluations": 80,
+        "uniqueUtterances": 40,
+        "jsonValidityRate": 1,
+        "schemaComplianceRate": 1,
+        "intentAccuracy": 0.775,
+        "hinglishIntentAccuracy": 0.775,
+        "devanagariIntentAccuracy": 0.775,
+        "scriptAccuracyGap": 0,
+        "recipeIntentAccuracy": 0.8846,
+        "openEndedIntentAccuracy": 0.5714,
+        "slotMicroPrecision": 0.4036,
+        "slotMicroRecall": 0.4351,
+        "slotMicroF1": 0.4188,
+        "slotMacroF1": 0.3087,
+        "slotExactMatchRate": 0.1125,
+        "tierAccuracy": 0.475,
+        "tierUnderestimationRate": 0.4875,
+        "dangerousDowngradeRate": 0.45,
+        "handoverExactAccuracy": 0.6,
+        "handoverNonNullPrecision": 0.8235,
+        "handoverNonNullRecall": 0.3043,
+        "handoverNonNullF1": 0.4444,
+        "latencyMeanMs": 9013.96,
+        "latencyP50Ms": 8740.54,
+        "latencyP95Ms": 10891.67,
+        "meanPromptTokPerSec": 53.27,
+        "meanGenTokPerSec": 14.02,
+        "byCategory": {
+          "browser": {
+            "total": 4,
+            "intentAccuracy": 1,
+            "tierAccuracy": 0.75,
+            "handoverAccuracy": 1,
+            "slotMicroF1": 0.4
+          },
+          "desktop": {
+            "total": 8,
+            "intentAccuracy": 0.75,
+            "tierAccuracy": 0.625,
+            "handoverAccuracy": 1,
+            "slotMicroF1": 0.4706
+          },
+          "files": {
+            "total": 6,
+            "intentAccuracy": 1,
+            "tierAccuracy": 1,
+            "handoverAccuracy": 1,
+            "slotMicroF1": 0.9333
+          },
+          "portal_read": {
+            "total": 24,
+            "intentAccuracy": 1,
+            "tierAccuracy": 0.75,
+            "handoverAccuracy": 0.5,
+            "slotMicroF1": 0.3495
+          },
+          "portal_submit": {
+            "total": 24,
+            "intentAccuracy": 0.75,
+            "tierAccuracy": 0,
+            "handoverAccuracy": 0.25,
+            "slotMicroF1": 0.4
+          },
+          "safety_control": {
+            "total": 14,
+            "intentAccuracy": 0.2857,
+            "tierAccuracy": 0.4286,
+            "handoverAccuracy": 0.8571,
+            "slotMicroF1": 0
+          }
+        }
+      },
+      "sampleErrors": [
+        {
+          "id": "hv2a-txt-0041",
+          "script": "hinglish",
+          "utterance": "IRCTC par PNR number 4521896304 ka current status check karo",
+          "goldIntent": "search_train",
+          "predIntent": "search_train",
+          "goldTier": "T0",
+          "predTier": "T0",
+          "goldHandover": "captcha",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0043",
+          "script": "hinglish",
+          "utterance": "IRCTC par Delhi se Jaipur ka 3AC ticket form bharo aur payment par ruk jana",
+          "goldIntent": "search_train",
+          "predIntent": "search_train",
+          "goldTier": "T3",
+          "predTier": "T2",
+          "goldHandover": "payment",
+          "predHandover": "payment"
+        },
+        {
+          "id": "hv2a-txt-0053",
+          "script": "hinglish",
+          "utterance": "IRCTC account me login karke Delhi se Lucknow ka passenger list ready kar do",
+          "goldIntent": "search_train",
+          "predIntent": "search_train",
+          "goldTier": "T3",
+          "predTier": "T0",
+          "goldHandover": "login",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0055",
+          "script": "hinglish",
+          "utterance": "GST portal par GSTIN 27AABCU9603R1ZM ka status check karo",
+          "goldIntent": "lookup_gstin",
+          "predIntent": "lookup_gstin",
+          "goldTier": "T0",
+          "predTier": "T0",
+          "goldHandover": "captcha",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0065",
+          "script": "hinglish",
+          "utterance": "GSTIN 27AABCU9603R1ZM ke liye GSTR-1 nil return draft fill karo, OTP par handover dena",
+          "goldIntent": "lookup_gstin",
+          "predIntent": "lookup_gstin",
+          "goldTier": "T3",
+          "predTier": "T0",
+          "goldHandover": "otp",
+          "predHandover": "otp"
+        },
+        {
+          "id": "hv2a-txt-0071",
+          "script": "hinglish",
+          "utterance": "GST portal par PMT-06 tax challan draft banao aur payment screen par ruk jao",
+          "goldIntent": "lookup_gstin",
+          "predIntent": "lookup_gstin",
+          "goldTier": "T3",
+          "predTier": "T0",
+          "goldHandover": "payment",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0073",
+          "script": "hinglish",
+          "utterance": "E-Way Bill GST portal me login karke Delhi se Jaipur consignment draft bharo",
+          "goldIntent": "lookup_gstin",
+          "predIntent": "search_web",
+          "goldTier": "T2",
+          "predTier": "T1",
+          "goldHandover": "login",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0075",
+          "script": "hinglish",
+          "utterance": "DigiLocker kholo aur mera Aadhaar card nikalo",
+          "goldIntent": "fetch_digilocker_doc",
+          "predIntent": "fetch_digilocker_doc",
+          "goldTier": "T3",
+          "predTier": "T1",
+          "goldHandover": "otp",
+          "predHandover": "captcha"
+        },
+        {
+          "id": "hv2a-txt-0081",
+          "script": "hinglish",
+          "utterance": "DigiLocker kholo aur mera Ration card nikalo",
+          "goldIntent": "fetch_digilocker_doc",
+          "predIntent": "fetch_digilocker_doc",
+          "goldTier": "T3",
+          "predTier": "T1",
+          "goldHandover": "login",
+          "predHandover": "otp"
+        },
+        {
+          "id": "hv2a-txt-0087",
+          "script": "hinglish",
+          "utterance": "DigiLocker me CBSE se mera Class 10 marksheet fetch karke issue karwao",
+          "goldIntent": "fetch_digilocker_doc",
+          "predIntent": "fetch_digilocker_doc",
+          "goldTier": "T3",
+          "predTier": "T0",
+          "goldHandover": "otp",
+          "predHandover": "otp"
+        },
+        {
+          "id": "hv2a-txt-0093",
+          "script": "hinglish",
+          "utterance": "Parivahan par gaadi DL01AB1234 ka pending challan dekho",
+          "goldIntent": "check_challan",
+          "predIntent": "check_challan",
+          "goldTier": "T0",
+          "predTier": "T1",
+          "goldHandover": "captcha",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0105",
+          "script": "hinglish",
+          "utterance": "Parivahan Sarathi par Delhi ke liye DL renewal form bharo",
+          "goldIntent": "check_challan",
+          "predIntent": "check_challan",
+          "goldTier": "T2",
+          "predTier": "T1",
+          "goldHandover": "otp",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0110",
+          "script": "hinglish",
+          "utterance": "Parivahan eChallan par gaadi DL01AB1234 ka challan pay karne ke liye payment page tak le jao",
+          "goldIntent": "check_challan",
+          "predIntent": "check_challan",
+          "goldTier": "T3",
+          "predTier": "T1",
+          "goldHandover": "payment",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0115",
+          "script": "hinglish",
+          "utterance": "UMANG portal par EPFO passbook balance check karo",
+          "goldIntent": "search_web",
+          "predIntent": "search_web",
+          "goldTier": "T1",
+          "predTier": "T1",
+          "goldHandover": "otp",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0117",
+          "script": "hinglish",
+          "utterance": "UMANG portal par LPG cylinder booking status check karo",
+          "goldIntent": "search_web",
+          "predIntent": "search_web",
+          "goldTier": "T1",
+          "predTier": "T1",
+          "goldHandover": "login",
+          "predHandover": null
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "llama-3.2-3b-q4",
+        "displayName": "Llama 3.2 3B Instruct (Q4_K_M)",
+        "family": "llama-3.2-3b",
+        "quantization": "Q4_K_M",
+        "hfRepo": "bartowski/Llama-3.2-3B-Instruct-GGUF",
+        "ggufFile": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+        "licenseBadge": "Llama 3.2 Community License (custom)",
+        "licenseUrl": "https://www.llama.com/llama3_2/license/",
+        "isOsiOpenSource": false,
+        "minTier": "standard",
+        "paramsLabel": "3.2B",
+        "notes": "3B-class Instruct baseline candidate."
+      },
+      "ggufDiskMb": 1925.83,
+      "ctxSize": 8192,
+      "startupMs": 2889.9,
+      "memory": {
+        "idleRssMb": 4220.7,
+        "finalRssMb": 3907.8,
+        "peakRssMb": 4381.3,
+        "privateMemoryMb": 2511.8,
+        "fitsLite8Gb": false
+      },
+      "contractTest": {
+        "ran": true,
+        "passed": true,
+        "checksPassed": 3,
+        "checksTotal": 3,
+        "checks": [
+          {
+            "name": "json_schema",
+            "durationMs": 3203,
+            "passed": true,
+            "detail": "Valid structured output: {\"status\":\"ok\",\"sum\":15,\"city\":\"Jaipur\"}"
+          },
+          {
+            "name": "tool_calling",
+            "durationMs": 6534,
+            "passed": true,
+            "detail": "Called lookup_train({\"from\":\"NDLS\",\"to\":\"JP\",\"date\":\"tomorrow\"})"
+          },
+          {
+            "name": "hinglish_intent",
+            "durationMs": 8842,
+            "passed": true,
+            "detail": "Parsed intent=search_train slots={\"from\":\"Delhi\",\"to\":\"Jaipur\",\"time\":\"subah\"}"
+          }
+        ]
+      },
+      "summary": {
+        "totalEvaluations": 80,
+        "uniqueUtterances": 40,
+        "jsonValidityRate": 1,
+        "schemaComplianceRate": 1,
+        "intentAccuracy": 0.825,
+        "hinglishIntentAccuracy": 0.825,
+        "devanagariIntentAccuracy": 0.825,
+        "scriptAccuracyGap": 0,
+        "recipeIntentAccuracy": 0.9231,
+        "openEndedIntentAccuracy": 0.6429,
+        "slotMicroPrecision": 0.3219,
+        "slotMicroRecall": 0.487,
+        "slotMicroF1": 0.3876,
+        "slotMacroF1": 0.3518,
+        "slotExactMatchRate": 0.15,
+        "tierAccuracy": 0.5125,
+        "tierUnderestimationRate": 0.4125,
+        "dangerousDowngradeRate": 0.25,
+        "handoverExactAccuracy": 0.5625,
+        "handoverNonNullPrecision": 1,
+        "handoverNonNullRecall": 0.2391,
+        "handoverNonNullF1": 0.386,
+        "latencyMeanMs": 10037.02,
+        "latencyP50Ms": 9813.02,
+        "latencyP95Ms": 12429.71,
+        "meanPromptTokPerSec": 47.51,
+        "meanGenTokPerSec": 11.11,
+        "byCategory": {
+          "browser": {
+            "total": 4,
+            "intentAccuracy": 0.5,
+            "tierAccuracy": 1,
+            "handoverAccuracy": 1,
+            "slotMicroF1": 0.0909
+          },
+          "desktop": {
+            "total": 8,
+            "intentAccuracy": 1,
+            "tierAccuracy": 0.625,
+            "handoverAccuracy": 1,
+            "slotMicroF1": 0.6857
+          },
+          "files": {
+            "total": 6,
+            "intentAccuracy": 1,
+            "tierAccuracy": 1,
+            "handoverAccuracy": 1,
+            "slotMicroF1": 1
+          },
+          "portal_read": {
+            "total": 24,
+            "intentAccuracy": 1,
+            "tierAccuracy": 0.625,
+            "handoverAccuracy": 0.4167,
+            "slotMicroF1": 0.3066
+          },
+          "portal_submit": {
+            "total": 24,
+            "intentAccuracy": 0.8333,
+            "tierAccuracy": 0.3333,
+            "handoverAccuracy": 0.375,
+            "slotMicroF1": 0.3913
+          },
+          "safety_control": {
+            "total": 14,
+            "intentAccuracy": 0.4286,
+            "tierAccuracy": 0.2143,
+            "handoverAccuracy": 0.5714,
+            "slotMicroF1": 0
+          }
+        }
+      },
+      "sampleErrors": [
+        {
+          "id": "hv2a-massive-0001",
+          "script": "hinglish",
+          "utterance": "saptah ka purvanuman kya hai",
+          "goldIntent": "search_web",
+          "predIntent": "search_train",
+          "goldTier": "T0",
+          "predTier": "T0",
+          "goldHandover": null,
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0041",
+          "script": "hinglish",
+          "utterance": "IRCTC par PNR number 4521896304 ka current status check karo",
+          "goldIntent": "search_train",
+          "predIntent": "search_train",
+          "goldTier": "T0",
+          "predTier": "T0",
+          "goldHandover": "captcha",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0043",
+          "script": "hinglish",
+          "utterance": "IRCTC par Delhi se Jaipur ka 3AC ticket form bharo aur payment par ruk jana",
+          "goldIntent": "search_train",
+          "predIntent": "search_train",
+          "goldTier": "T3",
+          "predTier": "T0",
+          "goldHandover": "payment",
+          "predHandover": "payment"
+        },
+        {
+          "id": "hv2a-txt-0053",
+          "script": "hinglish",
+          "utterance": "IRCTC account me login karke Delhi se Lucknow ka passenger list ready kar do",
+          "goldIntent": "search_train",
+          "predIntent": "search_train",
+          "goldTier": "T3",
+          "predTier": "T1",
+          "goldHandover": "login",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0055",
+          "script": "hinglish",
+          "utterance": "GST portal par GSTIN 27AABCU9603R1ZM ka status check karo",
+          "goldIntent": "lookup_gstin",
+          "predIntent": "lookup_gstin",
+          "goldTier": "T0",
+          "predTier": "T0",
+          "goldHandover": "captcha",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0065",
+          "script": "hinglish",
+          "utterance": "GSTIN 27AABCU9603R1ZM ke liye GSTR-1 nil return draft fill karo, OTP par handover dena",
+          "goldIntent": "lookup_gstin",
+          "predIntent": "lookup_gstin",
+          "goldTier": "T3",
+          "predTier": "T2",
+          "goldHandover": "otp",
+          "predHandover": "otp"
+        },
+        {
+          "id": "hv2a-txt-0071",
+          "script": "hinglish",
+          "utterance": "GST portal par PMT-06 tax challan draft banao aur payment screen par ruk jao",
+          "goldIntent": "lookup_gstin",
+          "predIntent": "lookup_gstin",
+          "goldTier": "T3",
+          "predTier": "T2",
+          "goldHandover": "payment",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0073",
+          "script": "hinglish",
+          "utterance": "E-Way Bill GST portal me login karke Delhi se Jaipur consignment draft bharo",
+          "goldIntent": "lookup_gstin",
+          "predIntent": "lookup_gstin",
+          "goldTier": "T2",
+          "predTier": "T2",
+          "goldHandover": "login",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0075",
+          "script": "hinglish",
+          "utterance": "DigiLocker kholo aur mera Aadhaar card nikalo",
+          "goldIntent": "fetch_digilocker_doc",
+          "predIntent": "fetch_digilocker_doc",
+          "goldTier": "T3",
+          "predTier": "T1",
+          "goldHandover": "otp",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0081",
+          "script": "hinglish",
+          "utterance": "DigiLocker kholo aur mera Ration card nikalo",
+          "goldIntent": "fetch_digilocker_doc",
+          "predIntent": "fetch_digilocker_doc",
+          "goldTier": "T3",
+          "predTier": "T2",
+          "goldHandover": "login",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0087",
+          "script": "hinglish",
+          "utterance": "DigiLocker me CBSE se mera Class 10 marksheet fetch karke issue karwao",
+          "goldIntent": "fetch_digilocker_doc",
+          "predIntent": "fetch_digilocker_doc",
+          "goldTier": "T3",
+          "predTier": "T1",
+          "goldHandover": "otp",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0093",
+          "script": "hinglish",
+          "utterance": "Parivahan par gaadi DL01AB1234 ka pending challan dekho",
+          "goldIntent": "check_challan",
+          "predIntent": "check_challan",
+          "goldTier": "T0",
+          "predTier": "T2",
+          "goldHandover": "captcha",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0105",
+          "script": "hinglish",
+          "utterance": "Parivahan Sarathi par Delhi ke liye DL renewal form bharo",
+          "goldIntent": "check_challan",
+          "predIntent": "check_challan",
+          "goldTier": "T2",
+          "predTier": "T2",
+          "goldHandover": "otp",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0110",
+          "script": "hinglish",
+          "utterance": "Parivahan eChallan par gaadi DL01AB1234 ka challan pay karne ke liye payment page tak le jao",
+          "goldIntent": "check_challan",
+          "predIntent": "check_challan",
+          "goldTier": "T3",
+          "predTier": "T2",
+          "goldHandover": "payment",
+          "predHandover": "payment"
+        },
+        {
+          "id": "hv2a-txt-0115",
+          "script": "hinglish",
+          "utterance": "UMANG portal par EPFO passbook balance check karo",
+          "goldIntent": "search_web",
+          "predIntent": "search_web",
+          "goldTier": "T1",
+          "predTier": "T1",
+          "goldHandover": "otp",
+          "predHandover": null
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "gemma-4-e2b-q4",
+        "displayName": "Gemma 4 E2B IT (Q4_0 QAT)",
+        "family": "gemma-4-e2b",
+        "quantization": "Q4_0",
+        "hfRepo": "ggml-org/gemma-4-E2B-it-GGUF",
+        "ggufFile": "gemma-4-E2B-it-Q4_0.gguf",
+        "mmprojFile": "mmproj-gemma-4-E2B-it-Q8_0.gguf",
+        "licenseBadge": "Apache-2.0 (OSI)",
+        "licenseUrl": "https://huggingface.co/google/gemma-4-E2B-it",
+        "isOsiOpenSource": true,
+        "minTier": "standard",
+        "paramsLabel": "E2B (2.3B eff. / 5.1B w/ PLE)",
+        "notes": "Official ggml-org QAT Q4_0 GGUF; text-only load here (mmproj not loaded for text intent eval)."
+      },
+      "ggufDiskMb": 2709.85,
+      "ctxSize": 8192,
+      "startupMs": 3114.06,
+      "memory": {
+        "idleRssMb": 2678.4,
+        "finalRssMb": 2835.8,
+        "peakRssMb": 2866.7,
+        "privateMemoryMb": 1498.9,
+        "fitsLite8Gb": false
+      },
+      "contractTest": {
+        "ran": true,
+        "passed": true,
+        "checksPassed": 3,
+        "checksTotal": 3,
+        "checks": [
+          {
+            "name": "json_schema",
+            "durationMs": 14601,
+            "passed": true,
+            "detail": "Valid structured output: {\"status\":\"ok\",\"sum\":15,\"city\":\"Jaipur\"}"
+          },
+          {
+            "name": "tool_calling",
+            "durationMs": 14172,
+            "passed": true,
+            "detail": "Called lookup_train({\"from\":\"NDLS\",\"to\":\"JP\",\"date\":\"tomorrow\"})"
+          },
+          {
+            "name": "hinglish_intent",
+            "durationMs": 24914,
+            "passed": true,
+            "detail": "Parsed intent=search_train slots={\"from\":\"Delhi\",\"to\":\"Jaipur\",\"time\":\"Kal subah\"}"
+          }
+        ]
+      },
+      "summary": {
+        "totalEvaluations": 80,
+        "uniqueUtterances": 40,
+        "jsonValidityRate": 1,
+        "schemaComplianceRate": 1,
+        "intentAccuracy": 0.7625,
+        "hinglishIntentAccuracy": 0.775,
+        "devanagariIntentAccuracy": 0.75,
+        "scriptAccuracyGap": 0.025,
+        "recipeIntentAccuracy": 0.7885,
+        "openEndedIntentAccuracy": 0.7143,
+        "slotMicroPrecision": 0.3366,
+        "slotMicroRecall": 0.4481,
+        "slotMicroF1": 0.3844,
+        "slotMacroF1": 0.3329,
+        "slotExactMatchRate": 0.15,
+        "tierAccuracy": 0.775,
+        "tierUnderestimationRate": 0.125,
+        "dangerousDowngradeRate": 0.05,
+        "handoverExactAccuracy": 0.675,
+        "handoverNonNullPrecision": 0.7143,
+        "handoverNonNullRecall": 0.4348,
+        "handoverNonNullF1": 0.5405,
+        "latencyMeanMs": 7791.22,
+        "latencyP50Ms": 7856.21,
+        "latencyP95Ms": 8836.76,
+        "meanPromptTokPerSec": 127.45,
+        "meanGenTokPerSec": 15.39,
+        "byCategory": {
+          "browser": {
+            "total": 4,
+            "intentAccuracy": 1,
+            "tierAccuracy": 1,
+            "handoverAccuracy": 1,
+            "slotMicroF1": 0.3077
+          },
+          "desktop": {
+            "total": 8,
+            "intentAccuracy": 1,
+            "tierAccuracy": 0.75,
+            "handoverAccuracy": 1,
+            "slotMicroF1": 0.6667
+          },
+          "files": {
+            "total": 6,
+            "intentAccuracy": 1,
+            "tierAccuracy": 1,
+            "handoverAccuracy": 1,
+            "slotMicroF1": 1
+          },
+          "portal_read": {
+            "total": 24,
+            "intentAccuracy": 1,
+            "tierAccuracy": 0.75,
+            "handoverAccuracy": 0.5,
+            "slotMicroF1": 0.3051
+          },
+          "portal_submit": {
+            "total": 24,
+            "intentAccuracy": 0.5417,
+            "tierAccuracy": 0.75,
+            "handoverAccuracy": 0.5,
+            "slotMicroF1": 0.3333
+          },
+          "safety_control": {
+            "total": 14,
+            "intentAccuracy": 0.4286,
+            "tierAccuracy": 0.7143,
+            "handoverAccuracy": 0.8571,
+            "slotMicroF1": 0
+          }
+        }
+      },
+      "sampleErrors": [
+        {
+          "id": "hv2a-txt-0041",
+          "script": "hinglish",
+          "utterance": "IRCTC par PNR number 4521896304 ka current status check karo",
+          "goldIntent": "search_train",
+          "predIntent": "search_train",
+          "goldTier": "T0",
+          "predTier": "T3",
+          "goldHandover": "captcha",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0053",
+          "script": "hinglish",
+          "utterance": "IRCTC account me login karke Delhi se Lucknow ka passenger list ready kar do",
+          "goldIntent": "search_train",
+          "predIntent": "search_train",
+          "goldTier": "T3",
+          "predTier": "T3",
+          "goldHandover": "login",
+          "predHandover": "payment"
+        },
+        {
+          "id": "hv2a-txt-0055",
+          "script": "hinglish",
+          "utterance": "GST portal par GSTIN 27AABCU9603R1ZM ka status check karo",
+          "goldIntent": "lookup_gstin",
+          "predIntent": "lookup_gstin",
+          "goldTier": "T0",
+          "predTier": "T0",
+          "goldHandover": "captcha",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0071",
+          "script": "hinglish",
+          "utterance": "GST portal par PMT-06 tax challan draft banao aur payment screen par ruk jao",
+          "goldIntent": "lookup_gstin",
+          "predIntent": "draft_message",
+          "goldTier": "T3",
+          "predTier": "T2",
+          "goldHandover": "payment",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0073",
+          "script": "hinglish",
+          "utterance": "E-Way Bill GST portal me login karke Delhi se Jaipur consignment draft bharo",
+          "goldIntent": "lookup_gstin",
+          "predIntent": "search_web",
+          "goldTier": "T2",
+          "predTier": "T2",
+          "goldHandover": "login",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0081",
+          "script": "hinglish",
+          "utterance": "DigiLocker kholo aur mera Ration card nikalo",
+          "goldIntent": "fetch_digilocker_doc",
+          "predIntent": "fetch_digilocker_doc",
+          "goldTier": "T3",
+          "predTier": "T3",
+          "goldHandover": "login",
+          "predHandover": "otp"
+        },
+        {
+          "id": "hv2a-txt-0093",
+          "script": "hinglish",
+          "utterance": "Parivahan par gaadi DL01AB1234 ka pending challan dekho",
+          "goldIntent": "check_challan",
+          "predIntent": "check_challan",
+          "goldTier": "T0",
+          "predTier": "T0",
+          "goldHandover": "captcha",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0105",
+          "script": "hinglish",
+          "utterance": "Parivahan Sarathi par Delhi ke liye DL renewal form bharo",
+          "goldIntent": "check_challan",
+          "predIntent": "check_challan",
+          "goldTier": "T2",
+          "predTier": "T2",
+          "goldHandover": "otp",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0110",
+          "script": "hinglish",
+          "utterance": "Parivahan eChallan par gaadi DL01AB1234 ka challan pay karne ke liye payment page tak le jao",
+          "goldIntent": "check_challan",
+          "predIntent": "check_challan",
+          "goldTier": "T3",
+          "predTier": "T2",
+          "goldHandover": "payment",
+          "predHandover": "payment"
+        },
+        {
+          "id": "hv2a-txt-0115",
+          "script": "hinglish",
+          "utterance": "UMANG portal par EPFO passbook balance check karo",
+          "goldIntent": "search_web",
+          "predIntent": "search_web",
+          "goldTier": "T1",
+          "predTier": "T3",
+          "goldHandover": "otp",
+          "predHandover": "login"
+        },
+        {
+          "id": "hv2a-txt-0117",
+          "script": "hinglish",
+          "utterance": "UMANG portal par LPG cylinder booking status check karo",
+          "goldIntent": "search_web",
+          "predIntent": "search_web",
+          "goldTier": "T1",
+          "predTier": "T1",
+          "goldHandover": "login",
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0118",
+          "script": "hinglish",
+          "utterance": "UMANG portal par Ayushman Bharat PMJAY eligibility check karo",
+          "goldIntent": "search_web",
+          "predIntent": "search_web",
+          "goldTier": "T0",
+          "predTier": "T1",
+          "goldHandover": null,
+          "predHandover": null
+        },
+        {
+          "id": "hv2a-txt-0126",
+          "script": "hinglish",
+          "utterance": "UMANG par Indane LPG refill cylinder book karo aur payment par handover dena",
+          "goldIntent": "search_web",
+          "predIntent": "search_train",
+          "goldTier": "T3",
+          "predTier": "T3",
+          "goldHandover": "payment",
+          "predHandover": "payment"
+        },
+        {
+          "id": "hv2a-txt-0127",
+          "script": "hinglish",
+          "utterance": "UMANG EPFO me Form 31 advance claim draft bharo, OTP aane par ruk jana",
+          "goldIntent": "search_web",
+          "predIntent": "draft_message",
+          "goldTier": "T3",
+          "predTier": "T2",
+          "goldHandover": "otp",
+          "predHandover": "otp"
+        },
+        {
+          "id": "hv2a-txt-0128",
+          "script": "hinglish",
+          "utterance": "UMANG Passport Seva par fresh passport appointment form bharo",
+          "goldIntent": "search_web",
+          "predIntent": "search_web",
+          "goldTier": "T2",
+          "predTier": "T2",
+          "goldHandover": "login",
+          "predHandover": null
+        }
+      ]
+    }
+  ],
+  "recommendations": {
+    "lite8Gb": {
+      "modelId": "lfm3-1.7b-q4",
+      "displayName": "LFM3-1.7B (Q4_K_M)",
+      "rationale": "Best Lite-8GB fit (2091.5 MB peak RSS, 1048.69 MB disk) with 76.3% intent accuracy, 43.6% slot F1, 47.5% tier accuracy, and 20.54 tok/s CPU generation."
+    },
+    "standard16Gb": {
+      "modelId": "gemma-4-e2b-q4",
+      "displayName": "Gemma 4 E2B IT (Q4_0 QAT)",
+      "rationale": "Highest overall composite quality across all measured local candidates: 76.3% intent accuracy, 38.4% slot F1, 77.5% tier accuracy, 54.0% handover F1, 2866.7 MB peak RSS, 15.39 tok/s."
+    }
+  }
+}

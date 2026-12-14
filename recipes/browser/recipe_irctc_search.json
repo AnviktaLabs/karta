@@ -1,0 +1,94 @@
+{
+  "id": "recipe_irctc_search",
+  "name": "IRCTC Train Search (Read-Only)",
+  "description": "Search trains on /portal/irctc by origin station, destination station, and journey date.",
+  "intents": ["search_train", "irctc_search"],
+  "domains": ["127.0.0.1", "localhost", "irctc.co.in", "*.irctc.co.in"],
+  "requiredSlots": ["from", "to", "date"],
+  "optionalSlots": ["travelClass"],
+  "clarifyQuestions": {
+    "from": "Train kis station se pakadni hai (e.g. Delhi / NDLS)?",
+    "to": "Kis destination station jaana hai (e.g. Jaipur / JP)?",
+    "date": "Journey ki date (YYYY-MM-DD) kya hai?"
+  },
+  "maxTier": "T1",
+  "allowLoopback": true,
+  "steps": [
+    {
+      "id": "fill-irctc-from",
+      "description": "Enter origin station",
+      "action": {
+        "type": "type",
+        "text": "{{from}}"
+      },
+      "target": {
+        "css": "#irctc-from"
+      },
+      "fallbackTargets": [
+        { "label": "From Station" },
+        { "placeholder": "e.g. Delhi or NDLS" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "fill-irctc-to",
+      "description": "Enter destination station",
+      "action": {
+        "type": "type",
+        "text": "{{to}}"
+      },
+      "target": {
+        "css": "#irctc-to"
+      },
+      "fallbackTargets": [
+        { "label": "To Station" },
+        { "placeholder": "e.g. Jaipur or JP" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "fill-irctc-date",
+      "description": "Enter journey date",
+      "action": {
+        "type": "type",
+        "text": "{{date}}"
+      },
+      "target": {
+        "css": "#irctc-date"
+      },
+      "fallbackTargets": [
+        { "label": "Journey Date" },
+        { "placeholder": "YYYY-MM-DD" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "click-irctc-search",
+      "description": "Click Search Trains button",
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "css": "#irctc-search-btn"
+      },
+      "fallbackTargets": [
+        { "role": "button", "name": "Search Trains" },
+        { "text": "Search Trains" }
+      ],
+      "verify": {
+        "type": "text_visible",
+        "value": "Found",
+        "timeoutMs": 5000
+      },
+      "retries": 1
+    },
+    {
+      "id": "observe-train-results",
+      "description": "Observe train search results",
+      "action": {
+        "type": "observe"
+      },
+      "extractKey": "train_results"
+    }
+  ]
+}

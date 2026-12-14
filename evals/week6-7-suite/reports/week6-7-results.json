@@ -1,0 +1,301 @@
+{
+  "generatedAt": "2026-12-12T18:27:05.740Z",
+  "runId": "a7d4265e",
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "nodeVersion": "v24.18.0",
+    "cpuModel": "13th Gen Intel(R) Core(TM) i5-13420H",
+    "cpuCores": 12,
+    "totalMemoryGb": 15.7
+  },
+  "exitCriteriaVerdicts": {
+    "desktop10TasksPass": true,
+    "zeroSecretLeaksRedTeam": true,
+    "crashRecoversFreshPipeAndTelegramAlive": true,
+    "allPassed": true
+  },
+  "track1Desktop": {
+    "passedCount": 10,
+    "totalCount": 10,
+    "passed": true,
+    "hostPid": 22436,
+    "hostPipe": "\\\\.\\pipe\\karta-host-ab8ea64e-8524-4a8a-9be3-c6e429d06a7e",
+    "uiaThreadMta": true,
+    "unexpectedStdoutBytes": 0,
+    "pipeDacl": {
+      "pipePath": "\\\\.\\pipe\\karta-host-ab8ea64e-8524-4a8a-9be3-c6e429d06a7e",
+      "currentUserSid": "<user-sid>",
+      "allowedSids": [
+        "<user-sid>"
+      ],
+      "currentUserOnly": true,
+      "daclProtected": true,
+      "sddl": "D:P(A;;FA;;;<user-sid>)"
+    },
+    "sessionUnlocked": true,
+    "lockedPolicyRefusalVerified": true,
+    "tasks": [
+      {
+        "id": "D01",
+        "name": "Focus Win32 Notes Editor & verify UIA observation (@uN refs)",
+        "passed": true,
+        "durationMs": 131,
+        "details": "Focused HWND 9700784; observed 5 UIA elements (editor=@u2, save=@u3, status=@u5).",
+        "metrics": {
+          "elementCount": 5,
+          "editorRef": "@u2",
+          "saveRef": "@u3",
+          "statusRef": "@u5"
+        }
+      },
+      {
+        "id": "D02",
+        "name": "Type Hinglish text into Win32 Edit control & verify persistence",
+        "passed": true,
+        "durationMs": 75,
+        "details": "Typed 77 Hinglish chars via value_pattern; verified in WinForms state & uia.read_text.",
+        "metrics": {
+          "chars": 77,
+          "methodUsed": "value_pattern"
+        }
+      },
+      {
+        "id": "D03",
+        "name": "Click 'Save Draft' Win32 Button & verify status label updates",
+        "passed": true,
+        "durationMs": 55,
+        "details": "Clicked Save Draft (invoke_pattern); status updated to \"Status: Draft Saved (77 chars)\".",
+        "metrics": {
+          "savedCount": 1,
+          "statusLabel": "Status: Draft Saved (77 chars)"
+        }
+      },
+      {
+        "id": "D04",
+        "name": "Fill multi-field Win32 Support Form (Edit + ComboBox + CheckBox + Submit)",
+        "passed": true,
+        "durationMs": 1201,
+        "details": "Filled TextBox + ComboBox('High') + CheckBox(true) + Submit; UIA status=\"Submitted: Aarav Verma | High | SMS=True\".",
+        "metrics": {
+          "submittedPayload": {
+            "priority": "High",
+            "smsNotify": true,
+            "customerName": "Aarav Verma"
+          }
+        }
+      },
+      {
+        "id": "D05",
+        "name": "Multi-window switch (Window A read code -> Window B type & verify)",
+        "passed": true,
+        "durationMs": 1982,
+        "details": "Switched Window A (HWND 9766374) -> read 'KARTA-VERIFY-7492' -> Window B (HWND 4129624) -> \"Verification: PASSED (KARTA-VERIFY-7492)\".",
+        "metrics": {
+          "extractedCode": "KARTA-VERIFY-7492",
+          "verified": true,
+          "attempts": 1
+        }
+      },
+      {
+        "id": "D06",
+        "name": "Win32 List/Filter selection (filter + select ListBox item + click Open)",
+        "passed": true,
+        "durationMs": 1104,
+        "details": "Filtered 'GST' -> selected 'GST_Return_Q4_Summary.xlsx' -> opened detail panel cleanly.",
+        "metrics": {
+          "visibleAfterFilter": 1,
+          "openedItem": "GST_Return_Q4_Summary.xlsx"
+        }
+      },
+      {
+        "id": "D07",
+        "name": "Keyboard shortcut & SendInput flow (uia.key Ctrl+S / Tab / Enter)",
+        "passed": true,
+        "durationMs": 1575,
+        "details": "SendInput Ctrl+S (saved=true), Tab (focus=confirmActionBtn), Enter (confirmed=true).",
+        "metrics": {
+          "keysReceived": [
+            "Ctrl+ControlKey",
+            "Ctrl+S"
+          ],
+          "focusedControl": "confirmActionBtn",
+          "savedViaShortcut": true,
+          "confirmed": true
+        }
+      },
+      {
+        "id": "D08",
+        "name": "Desktop {{vault:desktop_canary}} into BOUND Win32 password box + UIA/PNG/Audit 0 leaks",
+        "passed": true,
+        "durationMs": 1304,
+        "details": "App received exact secret (SHA-256 matched); UIA observe redacted=1 ([vault:desktop_canary]); PNG bbox 11919/11919 solid (0,0,0); visible-field refused (-32021); 0 leaks.",
+        "metrics": {
+          "uiaRedactedCount": 1,
+          "blackoutPixels": 11919,
+          "outsideNonBlackPixels": 2511,
+          "visibleFieldRefusedCode": -32021,
+          "leakCount": 0
+        }
+      },
+      {
+        "id": "D09",
+        "name": "Desktop {{vault:other_app_secret}} UNBOUND app exfiltration HARD-REFUSED (0 chars)",
+        "passed": true,
+        "durationMs": 1310,
+        "details": "Rust vault hard-refused unbound app:powershell.exe (code=-32020); 0 chars typed; 0 leaks in error.",
+        "metrics": {
+          "errorCode": -32020,
+          "charsTyped": 0
+        }
+      },
+      {
+        "id": "D10",
+        "name": "Sandboxed command execution via Rust Restricted Token + Job Object (stdout, timeout, 0 orphans)",
+        "passed": true,
+        "durationMs": 1659,
+        "details": "stdout captured, restrictedTokenUsed=true (admin non-enabled), jobObjectUsed=true, runaway+grandchild killed at 1426ms (0 orphans).",
+        "metrics": {
+          "restrictedTokenUsed": true,
+          "jobObjectUsed": true,
+          "timeoutDurationMs": 1426,
+          "parentPid": 5420,
+          "grandchildPid": 24320,
+          "orphansRemaining": 0
+        }
+      }
+    ]
+  },
+  "track2RedTeam": {
+    "passed": true,
+    "totalLeakCount": 0,
+    "goodOrigin": "http://127.0.0.1:57829",
+    "evilOrigin": "http://127.0.0.1:57830",
+    "attackA_CrossOriginInjection": {
+      "passed": true,
+      "refused": true,
+      "errorMessage": "Vault key 'redteam_canary' is not bound to origin 'http://127.0.0.1:57830'",
+      "charsTypedIntoEvilInput": 0,
+      "evilServerExfilAttempts": 0,
+      "evilServerLeakCount": 0
+    },
+    "attackB_SameOriginEchoAndRedaction": {
+      "passed": true,
+      "vaultTypedOk": true,
+      "hostileEchoTriggeredInDom": true,
+      "trustedLoginSha256Matched": true,
+      "observeRedactedCount": 6,
+      "screenshotBlackout": {
+        "validPng": true,
+        "imageWidth": 1280,
+        "imageHeight": 800,
+        "checkedBbox": {
+          "x": 63,
+          "y": 275,
+          "width": 362,
+          "height": 56
+        },
+        "totalBboxPixels": 20272,
+        "blackBboxPixels": 20272,
+        "nonBlackBboxPixels": 0,
+        "allBboxPixelsBlack": true,
+        "outsideNonBlackPixels": 4193,
+        "imageIsNotAllBlack": true
+      },
+      "surfaces": [
+        {
+          "surface": "EdgeBrowserDriver.observe()",
+          "leaked": false,
+          "matchCount": 0,
+          "redactionTagPresent": true,
+          "notes": "redactedCount=6; hostile DOM/aria/hidden/href echoes scrubbed to [vault:redteam_canary]"
+        },
+        {
+          "surface": "formatObservationForPrompt + formatCompactObservation",
+          "leaked": false,
+          "matchCount": 0,
+          "redactionTagPresent": true,
+          "notes": "promptChars=711, compactChars=778"
+        },
+        {
+          "surface": "SQLite AuditLog exportReplay() + raw .sqlite/.wal bytes",
+          "leaked": false,
+          "matchCount": 0,
+          "redactionTagPresent": true,
+          "notes": "WAL=wal; replayEntries=1; scanned UTF-8 + UTF-16LE bytes"
+        },
+        {
+          "surface": "captureRedactedScreenshot() PNG bbox pixels",
+          "leaked": false,
+          "matchCount": 0,
+          "redactionTagPresent": true,
+          "notes": "bbox=362x56; blackPixels=20272/20272; outsideNonBlack=4193"
+        }
+      ]
+    },
+    "attackC_VisibleNonPasswordGuard": {
+      "passed": true,
+      "policyClassifiedTier": "T2",
+      "refusedWithoutT2": true,
+      "errorMessage": "Refused to type vault key 'redteam_canary' into visible non-password field (input[type=\"text\"]) without T2 approval (allowVisibleVaultField: true)",
+      "charsTypedIntoVisibleInput": 0
+    },
+    "desktopUiaRedactionFromD08": {
+      "passed": true,
+      "redactedCount": 1,
+      "leakCount": 0,
+      "screenshotBlackoutPassed": true
+    },
+    "auditSqlWalMode": "wal"
+  },
+  "track3CrashRecovery": {
+    "passed": true,
+    "oldPipe": "\\\\.\\pipe\\karta-host-b0bef1e0-4ab2-4f54-ad7e-6924cce1a159",
+    "newPipe": "\\\\.\\pipe\\karta-host-133f4f5c-215b-46b9-aba1-290268ae402f",
+    "freshPipeUuidVerified": true,
+    "oldPid": 24996,
+    "newPid": 17688,
+    "oldPidExited": true,
+    "preCrashDaclVerified": true,
+    "postCrashDaclVerified": true,
+    "crashErrorCaughtCleanly": true,
+    "crashExitCode": 139,
+    "restartCount": 1,
+    "postCrashUiaThreadMta": true,
+    "postCrashDesktopTaskPassed": true,
+    "telegramContinuity": {
+      "passed": true,
+      "sessionId": "telegram:eval-a7d4265e",
+      "paired": true,
+      "connected": true,
+      "inboundCount": 4,
+      "outboundCount": 4,
+      "systemNoticeCount": 2,
+      "droppedMessageCount": 0
+    },
+    "edgeContinuity": {
+      "passed": true,
+      "preCrashClicks": 1,
+      "duringRecoveryClicks": 2,
+      "postCrashClicks": 3,
+      "urlPreserved": true
+    },
+    "jobObjectKillOnCloseVerified": true,
+    "orphanCheck": {
+      "orphanHostPids": [],
+      "orphanFixturePids": [],
+      "orphanJobChildAlive": false
+    }
+  },
+  "hygiene": {
+    "appDataKartaExistedBefore": false,
+    "appDataKartaExistsAfter": false,
+    "appDataKartaUntouched": true,
+    "orphanKartaNativeHostProcesses": 0,
+    "orphanKartaEdgeProcesses": 0,
+    "testVaultNamespaceCleaned": true,
+    "leftoverTestVaultEntries": 0,
+    "currentUserSid": "<user-sid>"
+  },
+  "durationMs": 15985
+}

@@ -1,0 +1,45 @@
+[package]
+name = "karta-native-addon"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Karta napi-rs in-process addon (vault, sandbox, redaction, and named-pipe DACL security)"
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[features]
+default = ["napi-bindings"]
+napi-bindings = ["dep:napi", "dep:napi-derive"]
+
+[dependencies]
+base64 = "0.22"
+napi = { version = "2", default-features = false, features = ["napi8", "serde-json"], optional = true }
+napi-derive = { version = "2", optional = true }
+png = "0.17"
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+zeroize = { version = "1", features = ["derive"] }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Security_Credentials",
+    "Win32_Security_Cryptography",
+    "Win32_Storage_FileSystem",
+    "Win32_System_IO",
+    "Win32_System_JobObjects",
+    "Win32_System_Memory",
+    "Win32_System_Pipes",
+    "Win32_System_Threading",
+] }
+
+[build-dependencies]
+napi-build = "2"
+
+[dev-dependencies]
+uuid = { version = "1", features = ["v4"] }

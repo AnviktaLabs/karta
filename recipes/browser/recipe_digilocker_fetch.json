@@ -1,0 +1,61 @@
+{
+  "id": "recipe_digilocker_fetch",
+  "name": "DigiLocker Document Fetch with OTP Handover",
+  "description": "Enter mobile number on /portal/digilocker, click Next, and pause cleanly for OTP handover.",
+  "intents": ["fetch_digilocker_doc", "digilocker_fetch"],
+  "domains": ["127.0.0.1", "localhost", "digilocker.gov.in", "*.digilocker.gov.in"],
+  "requiredSlots": ["mobile"],
+  "clarifyQuestions": {
+    "mobile": "DigiLocker ke liye aapka registered 10-digit mobile number kya hai?"
+  },
+  "maxTier": "T1",
+  "allowLoopback": true,
+  "steps": [
+    {
+      "id": "fill-digilocker-mobile",
+      "description": "Enter registered mobile number",
+      "action": {
+        "type": "type",
+        "text": "{{mobile}}"
+      },
+      "target": {
+        "css": "#digilocker-mobile"
+      },
+      "fallbackTargets": [
+        { "label": "Mobile Number" },
+        { "placeholder": "Enter 10-digit mobile number" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "click-digilocker-next",
+      "description": "Click Next to proceed to OTP screen",
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "css": "#digilocker-next-btn"
+      },
+      "fallbackTargets": [
+        { "role": "button", "name": "Next" },
+        { "text": "Next" }
+      ],
+      "verify": {
+        "type": "url_contains",
+        "value": "/portal/digilocker/otp",
+        "timeoutMs": 5000
+      },
+      "retries": 1,
+      "expectHandover": "otp"
+    },
+    {
+      "id": "observe-digilocker-otp",
+      "description": "Observe DigiLocker OTP screen and hand over to user",
+      "action": {
+        "type": "observe"
+      },
+      "expectHandover": "otp",
+      "extractKey": "digilocker_otp_handover"
+    }
+  ]
+}

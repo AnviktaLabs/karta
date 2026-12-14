@@ -1,0 +1,43 @@
+# %APPDATA%\Karta\config.yaml
+# Shipped default is strictly LOCAL-ONLY.
+# Cloud roles are commented out: with no API key configured, Karta makes zero
+# network requests to any cloud LLM provider.
+
+brain:
+  fast:    local:lfm3-1.7b          # intent parsing, routine actions (always local)
+  planner: local:lfm3-1.7b          # open-ended planning
+  vision:  local:gemma-4-e2b        # Standard tier; Lite tier falls back to ask-user
+  # planner: google:gemini-3.8-flash  # optional upgrade; requires GOOGLE_GENERATIVE_AI_API_KEY
+  # vision:  google:gemini-3.8-flash  # optional upgrade; requires GOOGLE_GENERATIVE_AI_API_KEY
+  # asr_fallback: google:gemini-3.8-flash  # opt-in cloud audio fallback
+
+local:
+  baseURL: auto                     # Karta picks a free 127.0.0.1 port for llama-server
+  model:   LFM3-1.7B-Q4_K_M.gguf    # default GGUF; users can supply any GGUF on disk
+  ctx_size: auto                    # Lite: 8192, Standard: 16384; explicit integer overrides
+  # Optional explicit per-model local GGUF / projector overrides:
+  models:
+    lfm3-1.7b:
+      file: LFM3-1.7B-Q4_K_M.gguf
+      keep_resident: true
+    gemma-4-e2b:
+      file: gemma-4-E2B-it-Q4_0.gguf
+      mmproj: mmproj-gemma-4-E2B-it-Q8_0.gguf
+      keep_resident: false
+      idle_unload_seconds: 120
+
+custom_providers: {}                # optional: any OpenAI-compatible endpoint
+  # openrouter:
+  #   baseURL: https://openrouter.ai/api/v1
+  #   keyName: OPENROUTER_API_KEY
+  # litellm:
+  #   baseURL: http://127.0.0.1:4000/v1
+  #   keyName: LITELLM_KEY
+
+cost_guard:
+  enabled: false
+  daily_token_cap: 500000
+  daily_inr_cap: 200
+
+hardware:
+  tier: auto                        # auto | lite | standard | gpu

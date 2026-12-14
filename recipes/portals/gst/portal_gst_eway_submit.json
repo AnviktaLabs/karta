@@ -1,0 +1,155 @@
+{
+  "id": "portal_gst_eway_submit",
+  "name": "GST E-Way Bill Generation (T2 Approval-Gated)",
+  "description": "Fill supplier and recipient GSTIN, document number, consignment value, transport mode, and vehicle number on /portal/gst/eway, then request T2 approval to generate the E-Way Bill.",
+  "intents": ["portal_gst_eway_submit", "gst_eway_submit", "submit_eway_bill"],
+  "domains": [
+    "127.0.0.1",
+    "localhost",
+    "gst.gov.in",
+    "*.gst.gov.in",
+    "ewaybillgst.gov.in",
+    "*.ewaybillgst.gov.in"
+  ],
+  "requiredSlots": [
+    "supplierGstin",
+    "recipientGstin",
+    "documentNumber",
+    "consignmentValue",
+    "transportMode",
+    "vehicleNumber"
+  ],
+  "clarifyQuestions": {
+    "supplierGstin": "E-Way Bill ke liye Supplier ka 15-character GSTIN batayein?",
+    "recipientGstin": "Recipient ka 15-character GSTIN kya hai?",
+    "documentNumber": "Invoice ya Document Number kya enter karna hai?",
+    "consignmentValue": "Consignment ki value (kam se kam Rs 50,000) kitni hai?",
+    "transportMode": "Transport mode kya chunein — Road, Rail, Air, ya Ship?",
+    "vehicleNumber": "Gaadi ka registration number kya hai (e.g. MH12DE1433)?"
+  },
+  "maxTier": "T2",
+  "allowLoopback": true,
+  "steps": [
+    {
+      "id": "fill-eway-supplier-gstin",
+      "description": "Enter Supplier GSTIN",
+      "action": {
+        "type": "type",
+        "text": "{{supplierGstin}}"
+      },
+      "target": {
+        "css": "#eway-supplier-gstin"
+      },
+      "fallbackTargets": [
+        { "label": "Supplier GSTIN" },
+        { "role": "textbox", "name": "Supplier GSTIN" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "fill-eway-recipient-gstin",
+      "description": "Enter Recipient GSTIN",
+      "action": {
+        "type": "type",
+        "text": "{{recipientGstin}}"
+      },
+      "target": {
+        "css": "#eway-recipient-gstin"
+      },
+      "fallbackTargets": [
+        { "label": "Recipient GSTIN" },
+        { "role": "textbox", "name": "Recipient GSTIN" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "fill-eway-doc-no",
+      "description": "Enter Document / Invoice Number",
+      "action": {
+        "type": "type",
+        "text": "{{documentNumber}}"
+      },
+      "target": {
+        "css": "#eway-doc-no"
+      },
+      "fallbackTargets": [
+        { "label": "Document / Invoice Number" },
+        { "role": "textbox", "name": "Document / Invoice Number" },
+        { "placeholder": "e.g. INV-2026-0042" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "fill-eway-value",
+      "description": "Enter Consignment Value in INR",
+      "action": {
+        "type": "type",
+        "text": "{{consignmentValue}}"
+      },
+      "target": {
+        "css": "#eway-value"
+      },
+      "fallbackTargets": [
+        { "label": "Consignment Value (INR)" },
+        { "role": "spinbutton", "name": "Consignment Value (INR)" },
+        { "placeholder": "e.g. 75000" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "select-eway-transport-mode",
+      "description": "Select Transport Mode",
+      "action": {
+        "type": "select",
+        "value": "{{transportMode}}"
+      },
+      "target": {
+        "css": "#eway-transport-mode"
+      },
+      "fallbackTargets": [
+        { "label": "Transport Mode" },
+        { "role": "combobox", "name": "Transport Mode" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "fill-eway-vehicle-no",
+      "description": "Enter Vehicle Registration Number",
+      "action": {
+        "type": "type",
+        "text": "{{vehicleNumber}}"
+      },
+      "target": {
+        "css": "#eway-vehicle-no"
+      },
+      "fallbackTargets": [
+        { "label": "Vehicle Number" },
+        { "role": "textbox", "name": "Vehicle Number" },
+        { "placeholder": "e.g. MH12DE1433" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "submit-eway-bill",
+      "description": "Submit and generate E-Way Bill (T2 approval required)",
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "css": "#eway-submit-btn"
+      },
+      "fallbackTargets": [
+        { "role": "button", "name": "Submit and Generate E-Way Bill" },
+        { "text": "Submit & Generate E-Way Bill" }
+      ],
+      "tierOverride": "T2",
+      "verify": {
+        "type": "element_visible",
+        "target": { "css": "#eway-confirmation" },
+        "timeoutMs": 5000
+      },
+      "retries": 1,
+      "extractKey": "gst_eway_receipt"
+    }
+  ]
+}

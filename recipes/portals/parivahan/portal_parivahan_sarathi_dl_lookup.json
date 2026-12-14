@@ -1,0 +1,77 @@
+{
+  "id": "portal_parivahan_sarathi_dl_lookup",
+  "name": "Parivahan Sarathi Driving Licence Status Lookup (Read-Only)",
+  "description": "Look up Driving Licence validity, vehicle classes, issuing RTO, and holder status on /portal/parivahan/sarathi using DL number and date of birth.",
+  "intents": ["portal_parivahan_sarathi_dl_lookup", "parivahan_sarathi_dl_lookup", "lookup_driving_licence"],
+  "domains": ["127.0.0.1", "localhost", "parivahan.gov.in", "*.parivahan.gov.in"],
+  "requiredSlots": ["dlNumber", "dob"],
+  "clarifyQuestions": {
+    "dlNumber": "Status check karne ke liye Driving Licence (DL) number batayein?",
+    "dob": "DL holder ki Date of Birth (YYYY-MM-DD format mein) kya hai?"
+  },
+  "maxTier": "T1",
+  "allowLoopback": true,
+  "steps": [
+    {
+      "id": "fill-sarathi-lookup-dl",
+      "description": "Enter Driving Licence number",
+      "action": {
+        "type": "type",
+        "text": "{{dlNumber}}"
+      },
+      "target": {
+        "css": "#sarathi-lookup-dl"
+      },
+      "fallbackTargets": [
+        { "label": "Lookup DL Number" },
+        { "role": "textbox", "name": "Lookup DL Number" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "fill-sarathi-lookup-dob",
+      "description": "Enter Date of Birth in YYYY-MM-DD format",
+      "action": {
+        "type": "type",
+        "text": "{{dob}}"
+      },
+      "target": {
+        "css": "#sarathi-lookup-dob"
+      },
+      "fallbackTargets": [
+        { "label": "Lookup Date of Birth" },
+        { "role": "textbox", "name": "Lookup Date of Birth" },
+        { "placeholder": "YYYY-MM-DD" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "click-sarathi-lookup",
+      "description": "Click Check DL Status button",
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "css": "#sarathi-lookup-btn"
+      },
+      "fallbackTargets": [
+        { "role": "button", "name": "Check DL Status" },
+        { "text": "Check DL Status" }
+      ],
+      "verify": {
+        "type": "element_visible",
+        "target": { "css": "#sarathi-dl-result" },
+        "timeoutMs": 5000
+      },
+      "retries": 1
+    },
+    {
+      "id": "observe-sarathi-dl-result",
+      "description": "Observe Driving Licence validity, RTO, and vehicle classes",
+      "action": {
+        "type": "observe"
+      },
+      "extractKey": "parivahan_sarathi_dl"
+    }
+  ]
+}

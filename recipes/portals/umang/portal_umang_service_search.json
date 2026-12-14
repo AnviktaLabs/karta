@@ -1,0 +1,79 @@
+{
+  "id": "portal_umang_service_search",
+  "name": "UMANG Citizen Services Directory Search (Read-Only)",
+  "description": "Search Indian citizen services (EPFO, CPGRAMS, Ayushman Bharat, PM-KISAN, CBSE, Mera Ration) on /portal/umang by keyword and optional category.",
+  "intents": ["portal_umang_service_search", "umang_service_search", "search_umang_service"],
+  "domains": ["127.0.0.1", "localhost", "umang.gov.in", "*.umang.gov.in"],
+  "requiredSlots": ["query"],
+  "optionalSlots": ["category"],
+  "clarifyQuestions": {
+    "query": "UMANG par kaunsi citizen service search karni hai (e.g. EPFO, CPGRAMS, Ayushman Bharat, PM-KISAN, CBSE)?",
+    "category": "Kisi specific category se filter karein — ALL, Social Security, Grievance, Health, Agriculture, Education, ya Food & Supplies?"
+  },
+  "maxTier": "T1",
+  "allowLoopback": true,
+  "steps": [
+    {
+      "id": "fill-umang-search",
+      "description": "Enter UMANG service search keyword",
+      "action": {
+        "type": "type",
+        "text": "{{query}}"
+      },
+      "target": {
+        "css": "#umang-search-input"
+      },
+      "fallbackTargets": [
+        { "label": "Search UMANG Services" },
+        { "role": "searchbox", "name": "Search UMANG Services" },
+        { "placeholder": "Search EPFO, CPGRAMS, Ayushman Bharat, PM-KISAN, CBSE..." }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "select-umang-category",
+      "description": "Optionally filter by service category",
+      "action": {
+        "type": "select",
+        "value": "{{category}}"
+      },
+      "target": {
+        "css": "#umang-category-filter"
+      },
+      "fallbackTargets": [
+        { "label": "Service Category" },
+        { "role": "combobox", "name": "Service Category" }
+      ],
+      "optional": true,
+      "retries": 1
+    },
+    {
+      "id": "click-umang-search",
+      "description": "Click Search Services button",
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "css": "#umang-search-btn"
+      },
+      "fallbackTargets": [
+        { "role": "button", "name": "Search Services" },
+        { "text": "Search Services" }
+      ],
+      "verify": {
+        "type": "element_visible",
+        "target": { "css": "#umang-summary" },
+        "timeoutMs": 5000
+      },
+      "retries": 1
+    },
+    {
+      "id": "observe-umang-services",
+      "description": "Observe matching UMANG citizen services",
+      "action": {
+        "type": "observe"
+      },
+      "extractKey": "umang_services"
+    }
+  ]
+}

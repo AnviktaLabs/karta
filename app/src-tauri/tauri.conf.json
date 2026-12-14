@@ -1,0 +1,74 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Karta",
+  "version": "0.0.1",
+  "identifier": "com.anviktalabs.karta",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "pnpm build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Karta — Local Computer-Use Agent",
+        "width": 1280,
+        "height": 820,
+        "minWidth": 940,
+        "minHeight": 640,
+        "resizable": true,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' ipc: http://ipc.localhost; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "msi"],
+    "publisher": "Anvikta Labs",
+    "shortDescription": "Open-source, Hindi-first, local-first computer-use agent for Windows",
+    "longDescription": "Karta finishes tasks using local models with zero API keys required. Includes portable Node runtime, side-by-side native binaries, hardware tier detection, and Windows interactive logon service registration.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico",
+      "icons/icon.png"
+    ],
+    "resources": {
+      "../../dist/portable-core/node.exe": "portable-core/node.exe",
+      "../../dist/portable-core/core.mjs": "portable-core/core.mjs",
+      "../../dist/portable-core/package.json": "portable-core/package.json",
+      "../../dist/portable-core/config.default.yaml": "portable-core/config.default.yaml",
+      "../../dist/portable-core/bundle-manifest.json": "portable-core/bundle-manifest.json",
+      "../../dist/portable-core/native/**/*": "portable-core/native/",
+      "../../dist/portable-core/recipes/**/*": "portable-core/recipes/",
+      "../../dist/portable-core/node_modules/playwright-core/**/*": "portable-core/node_modules/playwright-core/",
+      "../../installer/post-install.ps1": "installer/post-install.ps1",
+      "../../installer/pre-uninstall.ps1": "installer/pre-uninstall.ps1"
+    },
+    "windows": {
+      "certificateThumbprint": null,
+      "digestAlgorithm": "sha256",
+      "timestampUrl": "http://timestamp.digicert.com",
+      "tsp": false,
+      "allowDowngrades": true,
+      "webviewInstallMode": {
+        "type": "embedBootstrapper"
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "compression": "lzma",
+        "languages": ["English"],
+        "displayLanguageSelector": false
+      },
+      "wix": {
+        "language": "en-US"
+      }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "portal_gst_gstin_lookup",
+  "name": "GST Taxpayer GSTIN Lookup (Read-Only with CAPTCHA Handover)",
+  "description": "Search taxpayer legal name, trade name, state, status, and filing history by 15-character GSTIN on /portal/gst; pauses cleanly for human handover whenever a CAPTCHA checkpoint is shown.",
+  "intents": ["portal_gst_gstin_lookup", "gst_gstin_lookup", "lookup_gstin"],
+  "domains": ["127.0.0.1", "localhost", "gst.gov.in", "*.gst.gov.in"],
+  "requiredSlots": ["gstin"],
+  "clarifyQuestions": {
+    "gstin": "Check karne ke liye 15-character GSTIN number batayein?"
+  },
+  "maxTier": "T1",
+  "allowLoopback": true,
+  "steps": [
+    {
+      "id": "fill-gstin-input",
+      "description": "Enter 15-character GSTIN number",
+      "action": {
+        "type": "type",
+        "text": "{{gstin}}"
+      },
+      "target": {
+        "css": "#gstin-input"
+      },
+      "fallbackTargets": [
+        { "label": "GSTIN Number" },
+        { "role": "textbox", "name": "GSTIN Number" },
+        { "placeholder": "e.g. 27AABCU9603R1ZM" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "click-gst-search",
+      "description": "Click Search GSTIN button",
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "css": "#gst-search-btn"
+      },
+      "fallbackTargets": [
+        { "role": "button", "name": "Search GSTIN" },
+        { "text": "Search GSTIN" }
+      ],
+      "verify": {
+        "type": "element_visible",
+        "target": { "css": "#gst-taxpayer-result" },
+        "timeoutMs": 5000
+      },
+      "retries": 1,
+      "expectHandover": "captcha"
+    },
+    {
+      "id": "observe-gst-taxpayer-result",
+      "description": "Observe taxpayer profile and recent return filing history",
+      "action": {
+        "type": "observe"
+      },
+      "extractKey": "gst_taxpayer_result"
+    }
+  ]
+}

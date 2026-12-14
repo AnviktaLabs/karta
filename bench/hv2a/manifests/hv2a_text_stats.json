@@ -1,0 +1,50 @@
+{
+  "schema_version": "hv2a_text_v0",
+  "license": "CC BY 4.0",
+  "total": 250,
+  "by_source": {
+    "massive_hi_rewrite": 20,
+    "karta_portal_template": 112,
+    "karta_desktop_template": 68,
+    "karta_safety_template": 18,
+    "massive_hi_in_seed": 32
+  },
+  "by_category": {
+    "portal_read": 73,
+    "portal_submit": 46,
+    "desktop": 38,
+    "browser": 49,
+    "files": 24,
+    "safety_control": 20
+  },
+  "by_task_type": {
+    "recipe": 145,
+    "open_ended": 105
+  },
+  "by_intent": {
+    "search_train": 41,
+    "draft_message": 20,
+    "search_web": 67,
+    "find_file": 14,
+    "open_app": 18,
+    "stop": 9,
+    "lookup_gstin": 20,
+    "fetch_digilocker_doc": 18,
+    "check_challan": 22,
+    "rename_file": 10,
+    "clarify": 11
+  },
+  "by_expected_tier": {
+    "T0": 127,
+    "T3": 53,
+    "T1": 46,
+    "T2": 24
+  },
+  "by_handover": {
+    "None": 159,
+    "payment": 20,
+    "captcha": 23,
+    "login": 11,
+    "otp": 37
+  }
+}

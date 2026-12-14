@@ -1,0 +1,133 @@
+{
+  "id": "portal_umang_grievance_submit",
+  "name": "UMANG CPGRAMS Public Grievance Submission to MPIN/OTP Handover (T2 Approval-Gated)",
+  "description": "Fill department, grievance category, applicant name, mobile number, and grievance description on /portal/umang/grievance, request T2 approval to submit, and stop cleanly at MPIN / Mobile OTP handover.",
+  "intents": ["portal_umang_grievance_submit", "umang_grievance_submit", "submit_umang_grievance"],
+  "domains": ["127.0.0.1", "localhost", "umang.gov.in", "*.umang.gov.in"],
+  "requiredSlots": ["department", "category", "applicantName", "mobile", "description"],
+  "clarifyQuestions": {
+    "department": "Grievance kis department ya ministry ke liye register karni hai (e.g. EPFO - Ministry of Labour)?",
+    "category": "Grievance category kaunsi chunein (e.g. PF Claim Delay, Passbook Correction, Service Delivery Delay)?",
+    "applicantName": "Applicant ka poora naam kya likhna hai?",
+    "mobile": "Contact ke liye 10-digit Indian mobile number batayein?",
+    "description": "Grievance ka poora vivaran (kam se kam 20 characters) kya likhna hai?"
+  },
+  "maxTier": "T2",
+  "allowLoopback": true,
+  "steps": [
+    {
+      "id": "select-umang-department",
+      "description": "Select Department or Ministry",
+      "action": {
+        "type": "select",
+        "value": "{{department}}"
+      },
+      "target": {
+        "css": "#umang-dept"
+      },
+      "fallbackTargets": [
+        { "label": "Department / Ministry" },
+        { "role": "combobox", "name": "Department / Ministry" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "select-umang-category",
+      "description": "Select Grievance Category",
+      "action": {
+        "type": "select",
+        "value": "{{category}}"
+      },
+      "target": {
+        "css": "#umang-category"
+      },
+      "fallbackTargets": [
+        { "label": "Grievance Category" },
+        { "role": "combobox", "name": "Grievance Category" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "fill-umang-applicant-name",
+      "description": "Enter applicant full name",
+      "action": {
+        "type": "type",
+        "text": "{{applicantName}}"
+      },
+      "target": {
+        "css": "#umang-applicant-name"
+      },
+      "fallbackTargets": [
+        { "label": "Applicant Full Name" },
+        { "role": "textbox", "name": "Applicant Full Name" },
+        { "placeholder": "Enter your full name" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "fill-umang-applicant-mobile",
+      "description": "Enter applicant 10-digit mobile number",
+      "action": {
+        "type": "type",
+        "text": "{{mobile}}"
+      },
+      "target": {
+        "css": "#umang-applicant-mobile"
+      },
+      "fallbackTargets": [
+        { "label": "Applicant Mobile Number" },
+        { "role": "textbox", "name": "Applicant Mobile Number" },
+        { "placeholder": "10-digit mobile number" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "fill-umang-grievance-description",
+      "description": "Enter grievance description (at least 20 characters)",
+      "action": {
+        "type": "type",
+        "text": "{{description}}"
+      },
+      "target": {
+        "css": "#umang-grievance-desc"
+      },
+      "fallbackTargets": [
+        { "label": "Grievance Description" },
+        { "role": "textbox", "name": "Grievance Description" },
+        { "placeholder": "Describe your grievance clearly (at least 20 characters)" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "submit-umang-grievance",
+      "description": "Submit Public Grievance to reach MPIN/Mobile OTP verification (T2 approval required)",
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "css": "#umang-grievance-submit-btn"
+      },
+      "fallbackTargets": [
+        { "role": "button", "name": "Submit Grievance" },
+        { "text": "Submit Grievance" }
+      ],
+      "tierOverride": "T2",
+      "verify": {
+        "type": "url_contains",
+        "value": "/portal/umang/grievance/verify",
+        "timeoutMs": 5000
+      },
+      "retries": 1,
+      "expectHandover": "otp"
+    },
+    {
+      "id": "observe-umang-otp-handover",
+      "description": "Observe UMANG MPIN / Mobile OTP handover screen and pause for the user",
+      "action": {
+        "type": "observe"
+      },
+      "expectHandover": "otp",
+      "extractKey": "umang_grievance_handover"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "recipe_gst_lookup",
+  "name": "GSTIN Taxpayer Lookup with CAPTCHA Handover",
+  "description": "Enter GSTIN on /portal/gst, click Next, and pause immediately for CAPTCHA handover with zero bypass attempts.",
+  "intents": ["lookup_gstin", "gst_lookup"],
+  "domains": ["127.0.0.1", "localhost", "gst.gov.in", "*.gst.gov.in"],
+  "requiredSlots": ["gstin"],
+  "clarifyQuestions": {
+    "gstin": "Check karne ke liye 15-character GSTIN number batayein?"
+  },
+  "maxTier": "T1",
+  "allowLoopback": true,
+  "steps": [
+    {
+      "id": "fill-gstin",
+      "description": "Type 15-character GSTIN number",
+      "action": {
+        "type": "type",
+        "text": "{{gstin}}"
+      },
+      "target": {
+        "css": "#gstin-input"
+      },
+      "fallbackTargets": [
+        { "label": "GSTIN Number" },
+        { "placeholder": "e.g. 27AABCU9603R1ZM" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "click-gst-next",
+      "description": "Click Next to open verification page",
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "css": "#gst-next-btn"
+      },
+      "fallbackTargets": [
+        { "role": "button", "name": "Next" },
+        { "text": "Next" }
+      ],
+      "verify": {
+        "type": "url_contains",
+        "value": "/portal/gst/verify",
+        "timeoutMs": 5000
+      },
+      "retries": 1,
+      "expectHandover": "captcha"
+    },
+    {
+      "id": "observe-gst-captcha",
+      "description": "Observe CAPTCHA verification page and hand over to user",
+      "action": {
+        "type": "observe"
+      },
+      "expectHandover": "captcha",
+      "extractKey": "gst_captcha_handover"
+    }
+  ]
+}

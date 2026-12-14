@@ -1,0 +1,58 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "_comment": "Canonical Tauri 2 Windows bundle resource & signing configuration fragment for app/src-tauri/tauri.conf.json (Architecture v6.1 §8 & §10). Portable-Node layout ONLY — never Node SEA.",
+  "productName": "Karta",
+  "identifier": "com.anviktalabs.karta",
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "msi"],
+    "resources": {
+      "../../dist/portable-core/node.exe": "portable-core/node.exe",
+      "../../dist/portable-core/core.mjs": "portable-core/core.mjs",
+      "../../dist/portable-core/package.json": "portable-core/package.json",
+      "../../dist/portable-core/config.default.yaml": "portable-core/config.default.yaml",
+      "../../dist/portable-core/bundle-manifest.json": "portable-core/bundle-manifest.json",
+      "../../dist/portable-core/native/**/*": "portable-core/native/",
+      "../../dist/portable-core/recipes/**/*": "portable-core/recipes/",
+      "../../dist/portable-core/node_modules/playwright-core/**/*": "portable-core/node_modules/playwright-core/",
+      "../../installer/post-install.ps1": "installer/post-install.ps1",
+      "../../installer/pre-uninstall.ps1": "installer/pre-uninstall.ps1"
+    },
+    "windows": {
+      "certificateThumbprint": null,
+      "digestAlgorithm": "sha256",
+      "timestampUrl": "http://timestamp.digicert.com",
+      "tsp": false,
+      "allowDowngrades": true,
+      "webviewInstallMode": {
+        "type": "embedBootstrapper"
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "compression": "lzma",
+        "displayLanguageSelector": false,
+        "languages": ["English"]
+      },
+      "wix": {
+        "language": "en-US"
+      }
+    }
+  },
+  "portableCoreLayout": {
+    "stagedDir": "dist/portable-core",
+    "tauriResourceRoot": "portable-core",
+    "runtimeExecutable": "portable-core/node.exe",
+    "entrypoint": "portable-core/core.mjs",
+    "nativeAddon": "portable-core/native/karta-native.node",
+    "nativeHost": "portable-core/native/karta-native-host.exe",
+    "defaultConfig": "portable-core/config.default.yaml",
+    "recipesDir": "portable-core/recipes",
+    "manifest": "portable-core/bundle-manifest.json",
+    "hooks": {
+      "postInstall": "installer/post-install.ps1",
+      "preUninstall": "installer/pre-uninstall.ps1"
+    },
+    "portableNode": true,
+    "nodeSea": false
+  }
+}

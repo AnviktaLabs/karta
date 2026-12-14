@@ -1,0 +1,32 @@
+{
+  "name": "@anvikta-labs/karta-brain",
+  "version": "0.0.1",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^4.0.120",
+    "@ai-sdk/deepseek": "^3.0.98",
+    "@ai-sdk/google": "^4.0.139",
+    "@ai-sdk/groq": "^4.0.95",
+    "@ai-sdk/mistral": "^4.0.99",
+    "@ai-sdk/openai": "^4.0.134",
+    "@ai-sdk/openai-compatible": "^3.0.105",
+    "@ai-sdk/xai": "^5.0.62",
+    "@anvikta-labs/karta-shared": "workspace:*",
+    "ai": "^7.1.5",
+    "zod": "^4.6.7"
+  }
+}

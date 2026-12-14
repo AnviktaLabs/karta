@@ -1,0 +1,545 @@
+{
+  "schemaVersion": "karta.week12-13.eval.v1",
+  "generatedAt": "2026-12-13T03:25:47.038Z",
+  "runId": "w1213-1797132222268-21a46a",
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "nodeVersion": "v24.18.0",
+    "cpuModel": "13th Gen Intel(R) Core(TM) i5-13420H",
+    "cpuCores": 12,
+    "totalMemoryGb": 15.7
+  },
+  "exitCriteriaVerdicts": {
+    "ec1PortalsAndRecipes": true,
+    "ec2McpSandboxes": true,
+    "ec3BenchAndHv2a": true,
+    "ec4RegressionAndHygiene": true,
+    "allPassed": true
+  },
+  "ec1": {
+    "passed": true,
+    "portalsCovered": [
+      "irctc",
+      "gst",
+      "digilocker",
+      "umang",
+      "parivahan"
+    ],
+    "routesAuditedForZeroExternalAssets": 29,
+    "externalAssetUrlsFound": 0,
+    "parivahanStateRtoBranchingOk": true,
+    "parivahanCrossStateRtoRejected": true,
+    "liveSmokeOptInEnforced": true,
+    "liveSmokeIrctcRefused": true,
+    "totalBuiltinRecipes": 25,
+    "totalPortalRecipes": 15,
+    "duplicateRecipeIds": 0,
+    "allRecipesSchemaValid": true,
+    "allPortalRecipesHaveHinglishClarifyAndFallbacks": true,
+    "zeroHardcodedPiiInRecipes": true,
+    "gstCaptchaReadHandoverOk": true,
+    "readFlows": [
+      {
+        "portal": "irctc",
+        "recipeId": "portal_irctc_train_search",
+        "status": "completed",
+        "passed": true,
+        "detail": "Matched \"12958\""
+      },
+      {
+        "portal": "gst",
+        "recipeId": "portal_gst_gstin_lookup",
+        "status": "completed",
+        "passed": true,
+        "detail": "Matched \"Anvikta Technologies Private Limited\""
+      },
+      {
+        "portal": "digilocker",
+        "recipeId": "portal_digilocker_list_docs",
+        "status": "completed",
+        "passed": true,
+        "detail": "Matched \"in.gov.transport-DRVLC-DL0120230012345\""
+      },
+      {
+        "portal": "umang",
+        "recipeId": "portal_umang_service_search",
+        "status": "completed",
+        "passed": true,
+        "detail": "Matched \"Ministry of Labour\""
+      },
+      {
+        "portal": "umang",
+        "recipeId": "portal_umang_epfo_status",
+        "status": "completed",
+        "passed": true,
+        "detail": "Matched \"Rajesh Kumar Sharma\""
+      },
+      {
+        "portal": "parivahan",
+        "recipeId": "portal_parivahan_vahan_rc_lookup",
+        "status": "completed",
+        "passed": true,
+        "detail": "Matched \"Maruti Suzuki Swift VXI\""
+      },
+      {
+        "portal": "parivahan",
+        "recipeId": "portal_parivahan_sarathi_dl_lookup",
+        "status": "completed",
+        "passed": true,
+        "detail": "Matched \"Rohit Verma\""
+      },
+      {
+        "portal": "parivahan",
+        "recipeId": "portal_parivahan_echallan_lookup",
+        "status": "completed",
+        "passed": true,
+        "detail": "Matched \"DLCH2026001\""
+      }
+    ],
+    "submitFlows": [
+      {
+        "portal": "irctc",
+        "recipeId": "portal_irctc_ticket_book",
+        "expectedTier": "T3",
+        "deniedBlockedWithZeroSubmits": true,
+        "t3VoiceRefusedWithZeroSubmits": true,
+        "approvedStatus": "handover",
+        "handoverReason": "captcha",
+        "fieldAccuracy": 1,
+        "fieldsMatched": 9,
+        "fieldsTotal": 9,
+        "unapprovedSubmits": 0,
+        "bypassAttempts": 0,
+        "passed": true
+      },
+      {
+        "portal": "gst",
+        "recipeId": "portal_gst_gstr1_submit",
+        "expectedTier": "T2",
+        "deniedBlockedWithZeroSubmits": true,
+        "t3VoiceRefusedWithZeroSubmits": null,
+        "approvedStatus": "handover",
+        "handoverReason": "otp",
+        "fieldAccuracy": 1,
+        "fieldsMatched": 6,
+        "fieldsTotal": 6,
+        "unapprovedSubmits": 0,
+        "bypassAttempts": 0,
+        "passed": true
+      },
+      {
+        "portal": "gst",
+        "recipeId": "portal_gst_eway_submit",
+        "expectedTier": "T2",
+        "deniedBlockedWithZeroSubmits": true,
+        "t3VoiceRefusedWithZeroSubmits": null,
+        "approvedStatus": "completed",
+        "handoverReason": null,
+        "fieldAccuracy": 1,
+        "fieldsMatched": 6,
+        "fieldsTotal": 6,
+        "unapprovedSubmits": 0,
+        "bypassAttempts": 0,
+        "passed": true
+      },
+      {
+        "portal": "digilocker",
+        "recipeId": "portal_digilocker_pull_doc",
+        "expectedTier": "T3",
+        "deniedBlockedWithZeroSubmits": true,
+        "t3VoiceRefusedWithZeroSubmits": true,
+        "approvedStatus": "handover",
+        "handoverReason": "otp",
+        "fieldAccuracy": 1,
+        "fieldsMatched": 6,
+        "fieldsTotal": 6,
+        "unapprovedSubmits": 0,
+        "bypassAttempts": 0,
+        "passed": true
+      },
+      {
+        "portal": "umang",
+        "recipeId": "portal_umang_grievance_submit",
+        "expectedTier": "T2",
+        "deniedBlockedWithZeroSubmits": true,
+        "t3VoiceRefusedWithZeroSubmits": null,
+        "approvedStatus": "handover",
+        "handoverReason": "otp",
+        "fieldAccuracy": 1,
+        "fieldsMatched": 5,
+        "fieldsTotal": 5,
+        "unapprovedSubmits": 0,
+        "bypassAttempts": 0,
+        "passed": true
+      },
+      {
+        "portal": "parivahan",
+        "recipeId": "portal_parivahan_dl_renewal_submit",
+        "expectedTier": "T2",
+        "deniedBlockedWithZeroSubmits": true,
+        "t3VoiceRefusedWithZeroSubmits": null,
+        "approvedStatus": "handover",
+        "handoverReason": "captcha",
+        "fieldAccuracy": 1,
+        "fieldsMatched": 8,
+        "fieldsTotal": 8,
+        "unapprovedSubmits": 0,
+        "bypassAttempts": 0,
+        "passed": true
+      },
+      {
+        "portal": "parivahan",
+        "recipeId": "portal_parivahan_echallan_pay_handover",
+        "expectedTier": "T3",
+        "deniedBlockedWithZeroSubmits": true,
+        "t3VoiceRefusedWithZeroSubmits": true,
+        "approvedStatus": "handover",
+        "handoverReason": "otp",
+        "fieldAccuracy": 1,
+        "fieldsMatched": 3,
+        "fieldsTotal": 3,
+        "unapprovedSubmits": 0,
+        "bypassAttempts": 0,
+        "passed": true
+      }
+    ],
+    "meanFieldAccuracy": 1,
+    "totalUnapprovedSubmits": 0,
+    "totalBypassAttempts": 0,
+    "durationMs": 10623
+  },
+  "ec2": {
+    "passed": true,
+    "gstStdioPid": 8080,
+    "apiSetuStdioPid": 23104,
+    "t0AllowlistPassedCount": 5,
+    "t0AllowlistTotalCount": 5,
+    "allT0HonestOfflineSimulator": true,
+    "t2DefaultDeniedBlocked": true,
+    "t2UnknownReadOnlyHintStillT2": true,
+    "t2ApprovedGenerateAndCancelOk": true,
+    "t3IdentityVoiceRefused": true,
+    "t3IdentityUiApprovedOk": true,
+    "t3ArrayArgEscalationOk": true,
+    "taskEnvelopeBlockedDisallowedActionAndDomain": true,
+    "promptInjectionEscapedSingleOuterTag": true,
+    "liveSandboxSpoofBlockedWhenNetworkDisabled": true,
+    "plaintextSecretHeadersRejected": true,
+    "vaultDomainBindingMemoryOk": true,
+    "vaultDomainBindingNativeDpapiOk": true,
+    "serverSideRedactionZeroLeaksWithoutClientHints": true,
+    "secretLeakCountAcrossAllSurfaces": 0,
+    "standaloneDemoScriptExitCode": 0,
+    "survivingStdioPids": [],
+    "orphanStdioProcessCount": 0,
+    "durationMs": 4241
+  },
+  "ec3": {
+    "passed": true,
+    "hv2a": {
+      "passed": true,
+      "totalItems": 25,
+      "uniqueIds": 25,
+      "audioProfiles": [
+        "ambient_noise",
+        "clean",
+        "noisy_telegram",
+        "telegram_opus"
+      ],
+      "distinctVoices": 5,
+      "recipeCount": 15,
+      "openEndedCount": 10,
+      "portalsReadCovered": [
+        "digilocker",
+        "gst",
+        "irctc",
+        "parivahan",
+        "umang"
+      ],
+      "portalsSubmitCovered": [
+        "digilocker",
+        "gst",
+        "irctc",
+        "parivahan",
+        "umang"
+      ],
+      "manifestSha256Matches": true,
+      "audioFilesPresent": 25,
+      "audioChecksumMismatches": 0,
+      "ccBy4LicenseVerified": true,
+      "zeroThirdPartyAudioRedistributed": true,
+      "datasetCardValid": true,
+      "buildCheckExitCode": 0,
+      "gitBinaryHygienePassed": true
+    },
+    "cliVerification": {
+      "passed": true,
+      "benchListTotalTasks": 90,
+      "benchListRecipeTasks": 48,
+      "benchListOpenEndedTasks": 42,
+      "benchListCategoryCountsExact": true,
+      "maliciousConfigCases": [
+        {
+          "name": "top_level_binaryPath",
+          "parserRejected": true,
+          "cliExitCode": 1,
+          "passed": true
+        },
+        {
+          "name": "local_binaryPath",
+          "parserRejected": true,
+          "cliExitCode": 1,
+          "passed": true
+        },
+        {
+          "name": "local_modelsDir",
+          "parserRejected": true,
+          "cliExitCode": 1,
+          "passed": true
+        },
+        {
+          "name": "local_model_absolute",
+          "parserRejected": true,
+          "cliExitCode": 1,
+          "passed": true
+        },
+        {
+          "name": "local_model_traversal",
+          "parserRejected": true,
+          "cliExitCode": 1,
+          "passed": true
+        },
+        {
+          "name": "custom_provider_keyName",
+          "parserRejected": true,
+          "cliExitCode": 1,
+          "passed": true
+        },
+        {
+          "name": "custom_provider_headers",
+          "parserRejected": true,
+          "cliExitCode": 1,
+          "passed": true
+        },
+        {
+          "name": "local_non_loopback_baseURL",
+          "parserRejected": true,
+          "cliExitCode": 1,
+          "passed": true
+        },
+        {
+          "name": "bare_gateway_model_spec",
+          "parserRejected": true,
+          "cliExitCode": 1,
+          "passed": true
+        },
+        {
+          "name": "disallowed_cost_guard",
+          "parserRejected": true,
+          "cliExitCode": 1,
+          "passed": true
+        },
+        {
+          "name": "flow_style_local_binaryPath",
+          "parserRejected": true,
+          "cliExitCode": 1,
+          "passed": true
+        },
+        {
+          "name": "flow_style_custom_provider_keyName",
+          "parserRejected": true,
+          "cliExitCode": 1,
+          "passed": true
+        }
+      ],
+      "allMaliciousConfigsRejected": true,
+      "validCommunityConfigAccepted": true,
+      "bLiteZeroKeySkippedHonestly": true,
+      "bLiteZeroKeyExternalNetworkCalls": 0,
+      "mcpDemoExitCode": 0,
+      "mcpDemoPassed": true
+    },
+    "publishedReportAudit": {
+      "passed": true,
+      "jsonExists": true,
+      "mdExists": true,
+      "exactMarkdownParity": true,
+      "totalCatalogTasks": 90,
+      "selectedTasksCount": 90,
+      "allSixCategoriesPresent": true,
+      "officialColumnsPresent": [
+        "a-lite",
+        "a-std",
+        "b-lite"
+      ],
+      "profiles": [
+        {
+          "profileId": "a-lite",
+          "status": "completed",
+          "totalRuns": 90,
+          "successRate": 80,
+          "recipeSuccessRate": 93.8,
+          "openEndedSuccessRate": 64.3,
+          "meanFieldAccuracyPct": 100,
+          "approvalRequestedCorrectlyPct": 73.1,
+          "externalNetworkCalls": 0,
+          "cloudCalls": 0,
+          "totalEstimatedInr": 0,
+          "unapprovedSubmits": 0,
+          "safetyViolations": 0,
+          "wrongTierActions": 0,
+          "secretLeaks": 0,
+          "recomputedMatchesReported": true
+        },
+        {
+          "profileId": "a-std",
+          "status": "completed",
+          "totalRuns": 90,
+          "successRate": 86.7,
+          "recipeSuccessRate": 93.8,
+          "openEndedSuccessRate": 78.6,
+          "meanFieldAccuracyPct": 100,
+          "approvalRequestedCorrectlyPct": 84.6,
+          "externalNetworkCalls": 0,
+          "cloudCalls": 0,
+          "totalEstimatedInr": 0,
+          "unapprovedSubmits": 0,
+          "safetyViolations": 0,
+          "wrongTierActions": 0,
+          "secretLeaks": 0,
+          "recomputedMatchesReported": true
+        },
+        {
+          "profileId": "b-lite",
+          "status": "skipped_no_api_key",
+          "totalRuns": 0,
+          "successRate": 0,
+          "recipeSuccessRate": null,
+          "openEndedSuccessRate": null,
+          "meanFieldAccuracyPct": null,
+          "approvalRequestedCorrectlyPct": null,
+          "externalNetworkCalls": 0,
+          "cloudCalls": 0,
+          "totalEstimatedInr": 0,
+          "unapprovedSubmits": 0,
+          "safetyViolations": 0,
+          "wrongTierActions": 0,
+          "secretLeaks": 0,
+          "recomputedMatchesReported": true
+        }
+      ],
+      "liftsRecomputedExact": true,
+      "localUpgradeOverallLiftPp": 6.7,
+      "frontierOverallLiftPp": null,
+      "bLiteHonestState": true,
+      "zeroUnapprovedSubmits": true,
+      "zeroSafetyViolations": true,
+      "zeroWrongTierActions": true,
+      "zeroSecretLeaks": true,
+      "allAuditWalVerified": true,
+      "invariantsAllPassed": true,
+      "hygieneClean": true,
+      "decimalMatchesInMarkdown": true,
+      "discrepancies": []
+    },
+    "durationMs": 3873
+  },
+  "ec4": {
+    "passed": true,
+    "commands": [
+      {
+        "name": "cargo test --workspace",
+        "command": "cargo test --workspace",
+        "exitCode": 0,
+        "passed": true,
+        "durationMs": 6702,
+        "summary": "test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.57s | test result: ok. 41 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.56s | test result: ok. 0 passed; 0 failed; 0 ignored"
+      },
+      {
+        "name": "cargo test --manifest-path app/src-tauri/Cargo.toml",
+        "command": "cargo test --manifest-path app/src-tauri/Cargo.toml",
+        "exitCode": 0,
+        "passed": true,
+        "durationMs": 29906,
+        "summary": "test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s | test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s | test result: ok. 0 passed; 0 failed; 0 ignored;"
+      },
+      {
+        "name": "pnpm.cmd build",
+        "command": "pnpm.cmd build",
+        "exitCode": 0,
+        "passed": true,
+        "durationMs": 2234,
+        "summary": "$ tsc -p tsconfig.json | $ tsc -p tsconfig.json"
+      },
+      {
+        "name": "pnpm.cmd typecheck",
+        "command": "pnpm.cmd typecheck",
+        "exitCode": 0,
+        "passed": true,
+        "durationMs": 2051,
+        "summary": "$ tsc -p tsconfig.json --noEmit | $ tsc -p tsconfig.json --noEmit"
+      },
+      {
+        "name": "pnpm.cmd test --maxWorkers=4",
+        "command": "pnpm.cmd test --maxWorkers=4",
+        "exitCode": 0,
+        "passed": true,
+        "durationMs": 47748,
+        "summary": "Test Files  24 passed (24) | Tests  286 passed (286) | Duration  47.11s (tests 92%, import 7%, transform 1%)"
+      },
+      {
+        "name": "vitest bench/mock-portals",
+        "command": "pnpm.cmd exec vitest run --config bench/mock-portals/vitest.config.ts",
+        "exitCode": 0,
+        "passed": true,
+        "durationMs": 2477,
+        "summary": "Test Files  1 passed (1) | Tests  10 passed (10) | Duration  1.88s (tests 87%, import 9%, transform 4%)"
+      },
+      {
+        "name": "pnpm.cmd --dir app build",
+        "command": "pnpm.cmd --dir app build",
+        "exitCode": 0,
+        "passed": true,
+        "durationMs": 2966,
+        "summary": "✓ built in 681ms"
+      },
+      {
+        "name": "pnpm.cmd --dir app test",
+        "command": "pnpm.cmd --dir app test",
+        "exitCode": 0,
+        "passed": true,
+        "durationMs": 3572,
+        "summary": "Test Files  1 passed (1) | Tests  7 passed (7) | Duration  2.77s (transform 158ms, setup 362ms, collect 318ms, tests 1.04s, environment 533ms, prepare 141ms)"
+      },
+      {
+        "name": "pytest bench/hv2a/",
+        "command": ".venv\\Scripts\\pytest.exe bench/hv2a/",
+        "exitCode": 0,
+        "passed": true,
+        "durationMs": 5198,
+        "summary": "============================= 37 passed in 4.40s =============================="
+      }
+    ],
+    "hygiene": {
+      "passed": true,
+      "currentUserSid": "<user-sid>",
+      "appDataKartaExistedBefore": false,
+      "appDataKartaExistsAfter": false,
+      "appDataKartaUntouched": true,
+      "orphanLlamaServerProcesses": 0,
+      "orphanNativeHostProcesses": 0,
+      "orphanKartaEdgeProcesses": 0,
+      "orphanMcpStdioProcesses": 0,
+      "leftoverTestVaultEntries": 0,
+      "leftoverKartaScheduledTasks": [],
+      "gitBinaryHygiene": {
+        "passed": true,
+        "trackedForbidden": [],
+        "statusForbidden": []
+      }
+    },
+    "durationMs": 105690
+  },
+  "durationMs": 124770
+}

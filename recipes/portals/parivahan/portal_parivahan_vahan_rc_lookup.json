@@ -1,0 +1,78 @@
+{
+  "id": "portal_parivahan_vahan_rc_lookup",
+  "name": "Parivahan Vahan Vehicle RC Status Lookup (Read-Only)",
+  "description": "Look up Vehicle Registration Certificate (RC) status, fitness, insurance, and PUCC validity on /portal/parivahan/vahan by registration number and optional state.",
+  "intents": ["portal_parivahan_vahan_rc_lookup", "parivahan_vahan_rc_lookup", "lookup_vehicle_rc"],
+  "domains": ["127.0.0.1", "localhost", "parivahan.gov.in", "*.parivahan.gov.in"],
+  "requiredSlots": ["regNo"],
+  "optionalSlots": ["state"],
+  "clarifyQuestions": {
+    "regNo": "RC status check karne ke liye gaadi ka registration number batayein (e.g. DL01AB1234)?",
+    "state": "Vehicle kis state mein registered hai — DL, MH, KA, UP, ya RJ?"
+  },
+  "maxTier": "T1",
+  "allowLoopback": true,
+  "steps": [
+    {
+      "id": "select-vahan-state",
+      "description": "Optionally select vehicle registration state",
+      "action": {
+        "type": "select",
+        "value": "{{state}}"
+      },
+      "target": {
+        "css": "#vahan-state"
+      },
+      "fallbackTargets": [
+        { "label": "Registration State" },
+        { "role": "combobox", "name": "Registration State" }
+      ],
+      "optional": true,
+      "retries": 1
+    },
+    {
+      "id": "fill-vahan-reg-no",
+      "description": "Enter vehicle registration number",
+      "action": {
+        "type": "type",
+        "text": "{{regNo}}"
+      },
+      "target": {
+        "css": "#vahan-reg-no"
+      },
+      "fallbackTargets": [
+        { "label": "Vehicle Registration Number" },
+        { "role": "textbox", "name": "Vehicle Registration Number" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "click-vahan-lookup",
+      "description": "Click Check Vehicle Status button",
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "css": "#vahan-lookup-btn"
+      },
+      "fallbackTargets": [
+        { "role": "button", "name": "Check Vehicle Status" },
+        { "text": "Check Vehicle Status" }
+      ],
+      "verify": {
+        "type": "element_visible",
+        "target": { "css": "#vahan-rc-result" },
+        "timeoutMs": 5000
+      },
+      "retries": 1
+    },
+    {
+      "id": "observe-vahan-rc-result",
+      "description": "Observe Vehicle RC status, fitness, insurance, and PUCC details",
+      "action": {
+        "type": "observe"
+      },
+      "extractKey": "parivahan_vahan_rc"
+    }
+  ]
+}

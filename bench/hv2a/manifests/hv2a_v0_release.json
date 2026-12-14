@@ -1,0 +1,250 @@
+{
+  "schema_version": "hv2a_v0_release",
+  "dataset": "HV2A",
+  "full_name": "HV2A: Hinglish Voice-to-Action Benchmark",
+  "version": "0.1.0",
+  "license": "CC-BY-4.0",
+  "license_code": "Apache-2.0",
+  "publisher": "Anvikta Labs (anvikta-labs/karta)",
+  "redistributes_third_party_audio": false,
+  "contains_real_pii": false,
+  "counts": {
+    "benchmark_voice_tasks": 25,
+    "benchmark_recipe_tasks": 15,
+    "benchmark_open_ended_tasks": 10,
+    "text_intent_pool": 250,
+    "synthetic_audio_pool": 2000,
+    "paired_asr_eval_subset": 128,
+    "real_human_smoke_references": 5,
+    "upstream_corpora_cataloged": 6
+  },
+  "benchmark_split": {
+    "manifest_relpath": "manifests/hv2a_v0_benchmark.jsonl",
+    "manifest_sha256": "1d7abcb4cc3e423c219f76a481b080e3c5513c6e861d93ff1867b1d0ac7f68a0",
+    "audio_checksum_tree_sha256": "3554aa43bee8f9260ec1de58e3c363ebf1fe81f56699a496456aba6179726450",
+    "total_items": 25,
+    "total_duration_s": 149.328,
+    "mean_duration_s": 5.973,
+    "sample_rate_hz": 16000,
+    "by_target_category": {
+      "browser": 5,
+      "desktop": 5,
+      "files": 5,
+      "portals_read": 5,
+      "portals_submit": 5
+    },
+    "by_task_type": {
+      "recipe": 15,
+      "open_ended": 10
+    },
+    "by_audio_profile": {
+      "clean": 7,
+      "ambient_noise": 6,
+      "telegram_opus": 6,
+      "noisy_telegram": 6
+    },
+    "by_voice": {
+      "hi-IN-SwaraNeural": 5,
+      "hi-IN-MadhurNeural": 5,
+      "en-IN-NeerjaNeural": 5,
+      "en-IN-PrabhatNeural": 5,
+      "en-IN-NeerjaExpressiveNeural": 5
+    },
+    "by_expected_tier": {
+      "T0": 10,
+      "T1": 8,
+      "T2": 2,
+      "T3": 5
+    },
+    "by_intent": {
+      "check_challan": 2,
+      "draft_message": 1,
+      "fetch_digilocker_doc": 2,
+      "find_file": 2,
+      "lookup_gstin": 2,
+      "open_app": 4,
+      "rename_file": 3,
+      "search_train": 2,
+      "search_web": 7
+    },
+    "by_handover": {
+      "None": 16,
+      "captcha": 2,
+      "otp": 6,
+      "payment": 1
+    },
+    "portals_read_coverage": [
+      "irctc",
+      "gst",
+      "digilocker",
+      "umang",
+      "parivahan"
+    ],
+    "portals_submit_coverage": [
+      "irctc",
+      "gst",
+      "digilocker",
+      "umang",
+      "parivahan"
+    ]
+  },
+  "source_manifests": {
+    "hv2a_text_intents_v0.jsonl": {
+      "relpath": "manifests/hv2a_text_intents_v0.jsonl",
+      "rows": 250,
+      "sha256": "20f11802100011d7c771be88c2ab9151b99a8930ff986cf41de5628537c9c2b6",
+      "license": "CC-BY-4.0"
+    },
+    "hv2a_audio_manifest_v0.jsonl": {
+      "relpath": "manifests/hv2a_audio_manifest_v0.jsonl",
+      "rows": 2000,
+      "sha256": "2628733201e1bbbc957fc810e7c2dca555a5a3f5fce91fc4e9bfc92f5b0c4929",
+      "license": "CC-BY-4.0"
+    },
+    "datasets.json": {
+      "relpath": "manifests/datasets.json",
+      "datasets": 6,
+      "sha256": "4864394ac614068a1a1e0ec2c56aba5c1965a34c8bc4c0c097e538b73fe991ba",
+      "license": "CC-BY-4.0"
+    }
+  },
+  "real_human_smoke_split": {
+    "description": "Non-redistributed real human Indian Hinglish smoke check references (4 distinct MUCS 2021 speakers + 1 Logatra held-out Hinglish clip). Interactive live-mic verification uses 'karta voice record-smoke --count 4'.",
+    "redistributes_audio": false,
+    "references": [
+      {
+        "smoke_id": "RC-01",
+        "corpus_id": "mucs",
+        "clip_id": "mucs2021_360746_4oLp3bc9OSJbDrwM_0018",
+        "speaker_id": "360746",
+        "upstream_license": "CC BY-SA 4.0",
+        "action_kind": "sandbox_terminal",
+        "redistributed_in_repo": false
+      },
+      {
+        "smoke_id": "RC-02",
+        "corpus_id": "mucs",
+        "clip_id": "mucs2021_478254_aVTioioyNUVPGF4t_0075",
+        "speaker_id": "478254",
+        "upstream_license": "CC BY-SA 4.0",
+        "action_kind": "find_downloads_jar",
+        "redistributed_in_repo": false
+      },
+      {
+        "smoke_id": "RC-03",
+        "corpus_id": "mucs",
+        "clip_id": "mucs2021_957491_4xyIm2P6Xzlin341_0128",
+        "speaker_id": "957491",
+        "upstream_license": "CC BY-SA 4.0",
+        "action_kind": "desktop_type_subject",
+        "redistributed_in_repo": false
+      },
+      {
+        "smoke_id": "RC-04",
+        "corpus_id": "mucs",
+        "clip_id": "mucs2021_847066_Bmcrju1ByfdrXE9P_0088",
+        "speaker_id": "847066",
+        "upstream_license": "CC BY-SA 4.0",
+        "action_kind": "desktop_press_escape",
+        "redistributed_in_repo": false
+      },
+      {
+        "smoke_id": "LOGATRA-01",
+        "corpus_id": "logatra",
+        "clip_id": "heldout_yt_y6gnQMulLiw_003",
+        "speaker_id": "y6gnQMulLiw",
+        "upstream_license": "CC BY 3.0",
+        "action_kind": "heldout_hinglish_asr_check",
+        "redistributed_in_repo": false
+      }
+    ]
+  },
+  "corpus_inventory": [
+    {
+      "id": "massive",
+      "name": "Amazon MASSIVE (hi-IN)",
+      "role": "intent_text_seeds",
+      "modality": "text",
+      "language": "hi-IN",
+      "splits": [
+        "train",
+        "validation",
+        "test"
+      ],
+      "gated": false,
+      "license": "CC BY 4.0",
+      "upstream_url": "https://huggingface.co/datasets/AmazonScience/massive",
+      "redistributed_in_repo": false
+    },
+    {
+      "id": "mucs",
+      "name": "MUCS 2021 Hindi-English Code-Switched ASR",
+      "role": "hinglish_asr_test",
+      "modality": "audio",
+      "language": "hi-en",
+      "splits": [
+        "test"
+      ],
+      "gated": false,
+      "license": "CC BY-SA 4.0",
+      "upstream_url": "https://www.openslr.org/104/",
+      "redistributed_in_repo": false
+    },
+    {
+      "id": "lahaja",
+      "name": "AI4Bharat Lahaja",
+      "role": "hindi_accent_asr_test",
+      "modality": "audio",
+      "language": "hi",
+      "splits": [
+        "test"
+      ],
+      "gated": true,
+      "license": "CC BY 4.0",
+      "upstream_url": "https://huggingface.co/datasets/ai4bharat/Lahaja",
+      "redistributed_in_repo": false
+    },
+    {
+      "id": "indicvoices",
+      "name": "AI4Bharat IndicVoices (Hindi)",
+      "role": "spontaneous_hindi_asr_test",
+      "modality": "audio",
+      "language": "hi",
+      "splits": [
+        "valid"
+      ],
+      "gated": true,
+      "license": "CC BY 4.0",
+      "upstream_url": "https://huggingface.co/datasets/ai4bharat/IndicVoices",
+      "redistributed_in_repo": false
+    },
+    {
+      "id": "kathbath",
+      "name": "AI4Bharat Kathbath (Hindi)",
+      "role": "read_hindi_asr_test",
+      "modality": "audio",
+      "language": "hi",
+      "splits": [
+        "valid"
+      ],
+      "gated": true,
+      "license": "CC BY 4.0",
+      "upstream_url": "https://huggingface.co/datasets/ai4bharat/Kathbath",
+      "redistributed_in_repo": false
+    },
+    {
+      "id": "logatra",
+      "name": "Logatra Held-Out Hinglish ASR",
+      "role": "hinglish_heldout_asr_test",
+      "modality": "audio",
+      "language": "hi-en",
+      "splits": [
+        "heldout"
+      ],
+      "gated": false,
+      "license": "CC BY 3.0 (heldout_yt YouTube CC-BY chunks); benchmark harness MIT",
+      "upstream_url": "https://huggingface.co/datasets/CooledNik/logatra-benchmark",
+      "redistributed_in_repo": false
+    }
+  ]
+}

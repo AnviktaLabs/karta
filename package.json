@@ -1,0 +1,38 @@
+{
+  "name": "karta",
+  "version": "0.0.1",
+  "description": "Karta — open-source, Hindi-first, local-first computer-use agent for Windows",
+  "license": "Apache-2.0",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AnviktaLabs/karta.git"
+  },
+  "bin": {
+    "karta": "./packages/core/dist/cli.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "tsx packages/core/src/cli.ts start",
+    "demo": "tsx examples/train-search.ts",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "karta": "tsx packages/core/src/cli.ts",
+    "rust:check": "cargo check --workspace"
+  },
+  "dependencies": {
+    "@anvikta-labs/karta-core": "workspace:*"
+  },
+  "devDependencies": {
+    "@anvikta-labs/karta-brain": "workspace:*",
+    "@anvikta-labs/karta-shared": "workspace:*",
+    "@types/node": "^24.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

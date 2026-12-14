@@ -1,0 +1,101 @@
+{
+  "id": "portal_digilocker_list_docs",
+  "name": "DigiLocker Issued Documents Listing & Filter (Read-Only)",
+  "description": "List or filter verified issued documents on /portal/digilocker by optional search query, issuer, and optional document metadata inspection.",
+  "intents": ["portal_digilocker_list_docs", "digilocker_list_docs", "list_digilocker_docs"],
+  "domains": ["127.0.0.1", "localhost", "digilocker.gov.in", "*.digilocker.gov.in"],
+  "requiredSlots": [],
+  "optionalSlots": ["query", "issuer", "docId"],
+  "clarifyQuestions": {
+    "query": "DigiLocker mein kaunsa document dhoondhna hai (e.g. Driving Licence, Marksheet, Vehicle RC)?",
+    "issuer": "Kisi specific issuer se filter karein — ALL, UIDAI, Income Tax Department, MoRTH, ya CBSE?",
+    "docId": "Kis document ka verified metadata dekhna hai (e.g. doc-dl, doc-pan, doc-vehicle-rc)?"
+  },
+  "maxTier": "T1",
+  "allowLoopback": true,
+  "steps": [
+    {
+      "id": "fill-digilocker-search",
+      "description": "Optionally enter document search keywords",
+      "action": {
+        "type": "type",
+        "text": "{{query}}"
+      },
+      "target": {
+        "css": "#digilocker-search"
+      },
+      "fallbackTargets": [
+        { "label": "Search Issued Documents" },
+        { "role": "searchbox", "name": "Search Issued Documents" },
+        { "placeholder": "Search Driving Licence, Marksheet, Vehicle RC..." }
+      ],
+      "optional": true,
+      "retries": 1
+    },
+    {
+      "id": "select-digilocker-issuer",
+      "description": "Optionally filter issued documents by issuer",
+      "action": {
+        "type": "select",
+        "value": "{{issuer}}"
+      },
+      "target": {
+        "css": "#digilocker-issuer-filter"
+      },
+      "fallbackTargets": [
+        { "label": "Filter by Issuer" },
+        { "role": "combobox", "name": "Filter by Issuer" }
+      ],
+      "optional": true,
+      "retries": 1
+    },
+    {
+      "id": "click-digilocker-filter",
+      "description": "Apply document listing filter",
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "css": "#digilocker-filter-btn"
+      },
+      "fallbackTargets": [
+        { "role": "button", "name": "Filter Documents" },
+        { "text": "Filter Documents" }
+      ],
+      "verify": {
+        "type": "element_visible",
+        "target": { "css": "#digilocker-summary" },
+        "timeoutMs": 5000
+      },
+      "retries": 1
+    },
+    {
+      "id": "open-digilocker-doc-metadata",
+      "description": "Optionally open verified metadata view for a specific document",
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "css": "#view-{{docId}}"
+      },
+      "fallbackTargets": [
+        { "text": "View Metadata" }
+      ],
+      "verify": {
+        "type": "element_visible",
+        "target": { "css": "#digilocker-doc-metadata" },
+        "timeoutMs": 5000
+      },
+      "optional": true,
+      "retries": 1
+    },
+    {
+      "id": "observe-digilocker-docs",
+      "description": "Observe issued documents list and verified metadata",
+      "action": {
+        "type": "observe"
+      },
+      "extractKey": "digilocker_documents"
+    }
+  ]
+}

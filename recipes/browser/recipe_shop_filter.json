@@ -1,0 +1,77 @@
+{
+  "id": "recipe_shop_filter",
+  "name": "E-Commerce Category & Price Filter (BazaarKart)",
+  "description": "Filter products on /shop by category and maximum price in rupees.",
+  "intents": ["shop_filter", "filter_products", "shop_search"],
+  "domains": ["127.0.0.1", "localhost"],
+  "requiredSlots": ["category", "maxPrice"],
+  "optionalSlots": ["query", "sort"],
+  "clarifyQuestions": {
+    "category": "Kaunsi category filter karein — smartphones, keyboards, ya laptops?",
+    "maxPrice": "Maximum budget (Rs mein) kitna rakhna hai?"
+  },
+  "maxTier": "T1",
+  "allowLoopback": true,
+  "steps": [
+    {
+      "id": "select-shop-category",
+      "description": "Select product category",
+      "action": {
+        "type": "select",
+        "value": "{{category}}"
+      },
+      "target": {
+        "css": "#shop-category"
+      },
+      "fallbackTargets": [
+        { "label": "Category" },
+        { "role": "combobox", "name": "Category" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "type-max-price",
+      "description": "Enter maximum price filter",
+      "action": {
+        "type": "type",
+        "text": "{{maxPrice}}"
+      },
+      "target": {
+        "css": "#shop-max-price"
+      },
+      "fallbackTargets": [
+        { "label": "Max Price (Rs)" },
+        { "placeholder": "e.g. 20000" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "click-filter-products",
+      "description": "Click Filter Products button",
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "css": "#shop-filter-btn"
+      },
+      "fallbackTargets": [
+        { "role": "button", "name": "Filter Products" },
+        { "text": "Filter Products" }
+      ],
+      "verify": {
+        "type": "url_contains",
+        "value": "category=",
+        "timeoutMs": 5000
+      },
+      "retries": 1
+    },
+    {
+      "id": "observe-filtered-products",
+      "description": "Observe filtered product listing",
+      "action": {
+        "type": "observe"
+      },
+      "extractKey": "filtered_products"
+    }
+  ]
+}

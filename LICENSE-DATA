@@ -1,0 +1,27 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright 2026 Anvikta Labs (anvikta-labs)
+
+This license applies to original benchmark datasets, manifests, Hinglish
+intent annotations, synthetic prompt templates, and evaluation outputs
+authored by Anvikta Labs under `bench/hv2a/` and `evals/`.
+
+All source code in this repository is licensed under Apache-2.0 (see `LICENSE`).
+Third-party datasets referenced by download scripts in `bench/hv2a/` retain
+their own respective licenses (see `bench/hv2a/ATTRIBUTION.md`); third-party
+audio or text corpora are never redistributed in this repository.
+
+You are free to:
+  - Share — copy and redistribute the material in any medium or format
+    for any purpose, even commercially.
+  - Adapt — remix, transform, and build upon the material for any purpose,
+    even commercially.
+
+Under the following terms:
+  - Attribution — You must give appropriate credit (Anvikta Labs / Karta HV2A),
+    provide a link to the license, and indicate if changes were made.
+  - No additional restrictions — You may not apply legal terms or technological
+    measures that legally restrict others from doing anything the license permits.
+
+Full legal text:
+https://creativecommons.org/licenses/by/4.0/legalcode

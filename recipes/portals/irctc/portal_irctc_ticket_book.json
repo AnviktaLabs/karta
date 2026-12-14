@@ -1,0 +1,318 @@
+{
+  "id": "portal_irctc_ticket_book",
+  "name": "IRCTC Multi-Step Ticket Booking to Handover (T3 Approval-Gated)",
+  "description": "Search IRCTC trains, select a train, fill passenger details and berth preference, request T3 approval before clicking Book Ticket, and stop cleanly at the CAPTCHA/OTP/payment handover checkpoint.",
+  "intents": ["portal_irctc_ticket_book", "irctc_ticket_book", "book_train"],
+  "domains": ["127.0.0.1", "localhost", "irctc.co.in", "*.irctc.co.in"],
+  "requiredSlots": ["from", "to", "date", "passengerName", "age", "mobile"],
+  "optionalSlots": ["trainNumber", "travelClass", "quota", "gender", "berthPreference"],
+  "clarifyQuestions": {
+    "from": "Ticket booking ke liye origin station batayein (e.g. NDLS / Delhi)?",
+    "to": "Destination station kaunsa hai (e.g. JP / Jaipur)?",
+    "date": "Journey ki date (YYYY-MM-DD) batayein?",
+    "passengerName": "Passenger ka poora naam kya likhna hai?",
+    "age": "Passenger ki umar (age) kitni hai?",
+    "gender": "Passenger ka gender kya chunein — Male, Female, ya Transgender?",
+    "berthPreference": "Berth preference kya rakhein — No Preference, Lower, Middle, Upper, Side Lower, Side Upper, ya Window Side?",
+    "mobile": "Booking confirmation ke liye 10-digit mobile number batayein?",
+    "trainNumber": "Koi specific train number chahiye (e.g. 12015 ya 12958)?",
+    "travelClass": "Kaunsi travel class select karein — CC, 3A, SL, ya 2A?",
+    "quota": "Quota kya rakhein — GN, TQ, LD, ya SS?"
+  },
+  "maxTier": "T3",
+  "allowLoopback": true,
+  "steps": [
+    {
+      "id": "fill-irctc-from",
+      "description": "Enter origin station",
+      "action": {
+        "type": "type",
+        "text": "{{from}}"
+      },
+      "target": {
+        "css": "#irctc-from"
+      },
+      "fallbackTargets": [
+        { "label": "From Station" },
+        { "role": "textbox", "name": "From Station" },
+        { "placeholder": "e.g. NDLS, Delhi, SBC, BCT" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "fill-irctc-to",
+      "description": "Enter destination station",
+      "action": {
+        "type": "type",
+        "text": "{{to}}"
+      },
+      "target": {
+        "css": "#irctc-to"
+      },
+      "fallbackTargets": [
+        { "label": "To Station" },
+        { "role": "textbox", "name": "To Station" },
+        { "placeholder": "e.g. JP, Jaipur, MAS, HWH" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "fill-irctc-date",
+      "description": "Enter journey date",
+      "action": {
+        "type": "type",
+        "text": "{{date}}"
+      },
+      "target": {
+        "css": "#irctc-date"
+      },
+      "fallbackTargets": [
+        { "label": "Journey Date" },
+        { "role": "textbox", "name": "Journey Date" },
+        { "placeholder": "YYYY-MM-DD" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "select-irctc-search-class",
+      "description": "Optionally filter by travel class before searching",
+      "action": {
+        "type": "select",
+        "value": "{{travelClass}}"
+      },
+      "target": {
+        "css": "#irctc-class"
+      },
+      "fallbackTargets": [
+        { "label": "Travel Class" },
+        { "role": "combobox", "name": "Travel Class" }
+      ],
+      "optional": true,
+      "retries": 1
+    },
+    {
+      "id": "select-irctc-search-quota",
+      "description": "Optionally select booking quota before searching",
+      "action": {
+        "type": "select",
+        "value": "{{quota}}"
+      },
+      "target": {
+        "css": "#irctc-quota"
+      },
+      "fallbackTargets": [
+        { "label": "Quota" },
+        { "role": "combobox", "name": "Quota" }
+      ],
+      "optional": true,
+      "retries": 1
+    },
+    {
+      "id": "click-irctc-search",
+      "description": "Search available trains",
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "css": "#irctc-search-btn"
+      },
+      "fallbackTargets": [
+        { "role": "button", "name": "Search Trains" },
+        { "text": "Search Trains" }
+      ],
+      "verify": {
+        "type": "element_visible",
+        "target": { "css": "#train-results" },
+        "timeoutMs": 5000
+      },
+      "retries": 1
+    },
+    {
+      "id": "select-irctc-train",
+      "description": "Open passenger booking form for a matching train",
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "css": ".select-train-btn"
+      },
+      "fallbackTargets": [
+        { "role": "link", "name": "Select Train" },
+        { "text": "Select Train" }
+      ],
+      "verify": {
+        "type": "url_contains",
+        "value": "/portal/irctc/book",
+        "timeoutMs": 5000
+      },
+      "retries": 1
+    },
+    {
+      "id": "select-book-train-number",
+      "description": "Optionally choose a specific train number on the booking form",
+      "action": {
+        "type": "select",
+        "value": "{{trainNumber}}"
+      },
+      "target": {
+        "css": "#irctc-book-train"
+      },
+      "fallbackTargets": [
+        { "label": "Select Train" },
+        { "role": "combobox", "name": "Select Train" }
+      ],
+      "optional": true,
+      "retries": 1
+    },
+    {
+      "id": "select-book-class",
+      "description": "Optionally confirm travel class on the booking form",
+      "action": {
+        "type": "select",
+        "value": "{{travelClass}}"
+      },
+      "target": {
+        "css": "#irctc-book-class"
+      },
+      "fallbackTargets": [
+        { "label": "Travel Class" },
+        { "role": "combobox", "name": "Travel Class" }
+      ],
+      "optional": true,
+      "retries": 1
+    },
+    {
+      "id": "select-book-quota",
+      "description": "Optionally confirm quota on the booking form",
+      "action": {
+        "type": "select",
+        "value": "{{quota}}"
+      },
+      "target": {
+        "css": "#irctc-book-quota"
+      },
+      "fallbackTargets": [
+        { "label": "Quota" },
+        { "role": "combobox", "name": "Quota" }
+      ],
+      "optional": true,
+      "retries": 1
+    },
+    {
+      "id": "fill-passenger-name",
+      "description": "Enter passenger full name",
+      "action": {
+        "type": "type",
+        "text": "{{passengerName}}"
+      },
+      "target": {
+        "css": "#irctc-passenger-name"
+      },
+      "fallbackTargets": [
+        { "label": "Passenger Full Name" },
+        { "role": "textbox", "name": "Passenger Full Name" },
+        { "placeholder": "Enter passenger full name" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "fill-passenger-age",
+      "description": "Enter passenger age",
+      "action": {
+        "type": "type",
+        "text": "{{age}}"
+      },
+      "target": {
+        "css": "#irctc-passenger-age"
+      },
+      "fallbackTargets": [
+        { "label": "Passenger Age" },
+        { "role": "spinbutton", "name": "Passenger Age" },
+        { "placeholder": "e.g. 32" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "select-passenger-gender",
+      "description": "Optionally select passenger gender",
+      "action": {
+        "type": "select",
+        "value": "{{gender}}"
+      },
+      "target": {
+        "css": "#irctc-passenger-gender"
+      },
+      "fallbackTargets": [
+        { "label": "Gender" },
+        { "role": "combobox", "name": "Gender" }
+      ],
+      "optional": true,
+      "retries": 1
+    },
+    {
+      "id": "select-berth-preference",
+      "description": "Optionally select berth preference",
+      "action": {
+        "type": "select",
+        "value": "{{berthPreference}}"
+      },
+      "target": {
+        "css": "#irctc-berth-pref"
+      },
+      "fallbackTargets": [
+        { "label": "Berth Preference" },
+        { "role": "combobox", "name": "Berth Preference" }
+      ],
+      "optional": true,
+      "retries": 1
+    },
+    {
+      "id": "fill-passenger-mobile",
+      "description": "Enter passenger 10-digit mobile number",
+      "action": {
+        "type": "type",
+        "text": "{{mobile}}"
+      },
+      "target": {
+        "css": "#irctc-passenger-mobile"
+      },
+      "fallbackTargets": [
+        { "label": "Passenger Mobile Number" },
+        { "role": "textbox", "name": "Passenger Mobile Number" },
+        { "placeholder": "10-digit mobile number" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "submit-irctc-booking",
+      "description": "Click Book Ticket to proceed to CAPTCHA/OTP/payment handover (T3 approval required)",
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "css": "#irctc-book-submit-btn"
+      },
+      "fallbackTargets": [
+        { "role": "button", "name": "Book Ticket" },
+        { "text": "Book Ticket" }
+      ],
+      "tierOverride": "T3",
+      "verify": {
+        "type": "url_contains",
+        "value": "/portal/irctc/payment",
+        "timeoutMs": 5000
+      },
+      "retries": 1,
+      "expectHandover": "captcha"
+    },
+    {
+      "id": "observe-irctc-payment-handover",
+      "description": "Observe IRCTC verification/payment checkpoint and hand over cleanly to the user",
+      "action": {
+        "type": "observe"
+      },
+      "expectHandover": "payment",
+      "extractKey": "irctc_booking_handover"
+    }
+  ]
+}

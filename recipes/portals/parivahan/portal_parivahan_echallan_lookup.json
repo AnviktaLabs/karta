@@ -1,0 +1,78 @@
+{
+  "id": "portal_parivahan_echallan_lookup",
+  "name": "Parivahan eChallan Pending Challan Lookup (Read-Only)",
+  "description": "Look up pending traffic challans on /portal/parivahan/echallan by vehicle registration number, DL number, or challan number.",
+  "intents": ["portal_parivahan_echallan_lookup", "parivahan_echallan_lookup", "lookup_echallan"],
+  "domains": ["127.0.0.1", "localhost", "parivahan.gov.in", "*.parivahan.gov.in"],
+  "requiredSlots": ["query"],
+  "optionalSlots": ["searchType"],
+  "clarifyQuestions": {
+    "query": "Pending challan check karne ke liye Vehicle Number, DL Number, ya Challan Number batayein?",
+    "searchType": "Kis option se search karein — vehicle (Vehicle Registration Number), dl (Driving Licence Number), ya challan (Challan Number)?"
+  },
+  "maxTier": "T1",
+  "allowLoopback": true,
+  "steps": [
+    {
+      "id": "select-echallan-search-type",
+      "description": "Optionally select eChallan search type",
+      "action": {
+        "type": "select",
+        "value": "{{searchType}}"
+      },
+      "target": {
+        "css": "#echallan-search-type"
+      },
+      "fallbackTargets": [
+        { "label": "Search By" },
+        { "role": "combobox", "name": "Search By" }
+      ],
+      "optional": true,
+      "retries": 1
+    },
+    {
+      "id": "fill-echallan-query",
+      "description": "Enter vehicle, DL, or challan number",
+      "action": {
+        "type": "type",
+        "text": "{{query}}"
+      },
+      "target": {
+        "css": "#echallan-query"
+      },
+      "fallbackTargets": [
+        { "label": "Vehicle / DL / Challan Number" },
+        { "role": "textbox", "name": "Vehicle, DL, or Challan Number" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "click-echallan-lookup",
+      "description": "Click Search Challans button",
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "css": "#echallan-lookup-btn"
+      },
+      "fallbackTargets": [
+        { "role": "button", "name": "Search Challans" },
+        { "text": "Search Challans" }
+      ],
+      "verify": {
+        "type": "element_visible",
+        "target": { "css": "#echallan-summary" },
+        "timeoutMs": 5000
+      },
+      "retries": 1
+    },
+    {
+      "id": "observe-echallan-results",
+      "description": "Observe pending challans and fine details",
+      "action": {
+        "type": "observe"
+      },
+      "extractKey": "parivahan_echallan_results"
+    }
+  ]
+}

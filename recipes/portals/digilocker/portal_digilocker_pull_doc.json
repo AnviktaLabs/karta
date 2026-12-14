@@ -1,0 +1,148 @@
+{
+  "id": "portal_digilocker_pull_doc",
+  "name": "DigiLocker Pull / Share Document to MPIN/OTP Handover (T3 Approval-Gated)",
+  "description": "Select issuer, document type, document ID, holder name, and consent checkbox on /portal/digilocker/pull, request T3 identity approval, and stop cleanly at MPIN / Aadhaar OTP handover.",
+  "intents": ["portal_digilocker_pull_doc", "digilocker_pull_doc", "pull_digilocker_doc"],
+  "domains": ["127.0.0.1", "localhost", "digilocker.gov.in", "*.digilocker.gov.in"],
+  "requiredSlots": ["issuer", "documentType", "documentId", "holderName"],
+  "optionalSlots": ["purpose"],
+  "clarifyQuestions": {
+    "issuer": "Document kis issuing authority se pull karna hai — MoRTH, Income Tax Department, CBSE, ya UIDAI?",
+    "documentType": "Kaunsa document type chahiye — Driving Licence, Vehicle RC, PAN Verification Record, Class XII Marksheet, ya Aadhaar?",
+    "documentId": "Document ID ya Registration Number kya hai?",
+    "holderName": "Document par likha poora naam kya hai?",
+    "purpose": "Action mode kya chunein — Get Document ya Share Document?"
+  },
+  "maxTier": "T3",
+  "allowLoopback": true,
+  "steps": [
+    {
+      "id": "select-digilocker-pull-issuer",
+      "description": "Select issuing authority",
+      "action": {
+        "type": "select",
+        "value": "{{issuer}}"
+      },
+      "target": {
+        "css": "#digilocker-pull-issuer"
+      },
+      "fallbackTargets": [
+        { "label": "Issuing Authority" },
+        { "role": "combobox", "name": "Issuing Authority" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "select-digilocker-pull-doc-type",
+      "description": "Select document type",
+      "action": {
+        "type": "select",
+        "value": "{{documentType}}"
+      },
+      "target": {
+        "css": "#digilocker-pull-doc-type"
+      },
+      "fallbackTargets": [
+        { "label": "Document Type" },
+        { "role": "combobox", "name": "Document Type" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "fill-digilocker-pull-doc-id",
+      "description": "Enter Document ID or Registration Number",
+      "action": {
+        "type": "type",
+        "text": "{{documentId}}"
+      },
+      "target": {
+        "css": "#digilocker-pull-doc-id"
+      },
+      "fallbackTargets": [
+        { "label": "Document ID / Registration Number" },
+        { "role": "textbox", "name": "Document ID / Registration Number" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "fill-digilocker-pull-holder-name",
+      "description": "Enter document holder full name",
+      "action": {
+        "type": "type",
+        "text": "{{holderName}}"
+      },
+      "target": {
+        "css": "#digilocker-pull-name"
+      },
+      "fallbackTargets": [
+        { "label": "Document Holder Name" },
+        { "role": "textbox", "name": "Document Holder Name" },
+        { "placeholder": "Enter full name as on document" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "select-digilocker-pull-purpose",
+      "description": "Optionally select Get Document or Share Document mode",
+      "action": {
+        "type": "select",
+        "value": "{{purpose}}"
+      },
+      "target": {
+        "css": "#digilocker-pull-purpose"
+      },
+      "fallbackTargets": [
+        { "label": "Action Mode" },
+        { "role": "combobox", "name": "Action Mode" }
+      ],
+      "optional": true,
+      "retries": 1
+    },
+    {
+      "id": "check-digilocker-pull-consent",
+      "description": "Tick user consent checkbox to pull/verify document",
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "css": "#digilocker-pull-consent"
+      },
+      "fallbackTargets": [
+        { "label": "Consent to pull and verify document" },
+        { "role": "checkbox" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "submit-digilocker-pull",
+      "description": "Confirm and request document pull to MPIN/OTP handover (T3 identity approval required)",
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "css": "#digilocker-pull-submit-btn"
+      },
+      "fallbackTargets": [
+        { "role": "button", "name": "Confirm and Get Document" },
+        { "text": "Confirm & Get Document" }
+      ],
+      "tierOverride": "T3",
+      "verify": {
+        "type": "url_contains",
+        "value": "/portal/digilocker/pull/verify",
+        "timeoutMs": 5000
+      },
+      "retries": 1,
+      "expectHandover": "otp"
+    },
+    {
+      "id": "observe-digilocker-mpin-otp-handover",
+      "description": "Observe DigiLocker MPIN / Aadhaar OTP verification checkpoint and hand over to the user",
+      "action": {
+        "type": "observe"
+      },
+      "expectHandover": "otp",
+      "extractKey": "digilocker_pull_handover"
+    }
+  ]
+}

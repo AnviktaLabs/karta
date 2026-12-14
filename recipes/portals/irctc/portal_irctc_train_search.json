@@ -1,0 +1,133 @@
+{
+  "id": "portal_irctc_train_search",
+  "name": "IRCTC Train Search & Availability (Read-Only)",
+  "description": "Search trains on /portal/irctc by origin station, destination station, journey date, and optional travel class and quota.",
+  "intents": ["portal_irctc_train_search", "irctc_train_search", "search_train"],
+  "domains": ["127.0.0.1", "localhost", "irctc.co.in", "*.irctc.co.in"],
+  "requiredSlots": ["from", "to", "date"],
+  "optionalSlots": ["travelClass", "quota"],
+  "clarifyQuestions": {
+    "from": "Train kis origin station se pakadni hai (e.g. NDLS / Delhi, BCT / Mumbai, SBC / Bengaluru)?",
+    "to": "Kis destination station jaana hai (e.g. JP / Jaipur, MAS / Chennai, HWH / Howrah)?",
+    "date": "Journey ki date (YYYY-MM-DD) kya hai?",
+    "travelClass": "Kaunsi travel class chahiye — ALL, CC, 3A, SL, ya 2A?",
+    "quota": "Kaunsa quota select karein — GN (General), TQ (Tatkal), LD (Ladies), ya SS (Senior Citizen)?"
+  },
+  "maxTier": "T1",
+  "allowLoopback": true,
+  "steps": [
+    {
+      "id": "fill-irctc-from",
+      "description": "Enter origin station code or city",
+      "action": {
+        "type": "type",
+        "text": "{{from}}"
+      },
+      "target": {
+        "css": "#irctc-from"
+      },
+      "fallbackTargets": [
+        { "label": "From Station" },
+        { "role": "textbox", "name": "From Station" },
+        { "placeholder": "e.g. NDLS, Delhi, SBC, BCT" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "fill-irctc-to",
+      "description": "Enter destination station code or city",
+      "action": {
+        "type": "type",
+        "text": "{{to}}"
+      },
+      "target": {
+        "css": "#irctc-to"
+      },
+      "fallbackTargets": [
+        { "label": "To Station" },
+        { "role": "textbox", "name": "To Station" },
+        { "placeholder": "e.g. JP, Jaipur, MAS, HWH" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "fill-irctc-date",
+      "description": "Enter journey date in YYYY-MM-DD format",
+      "action": {
+        "type": "type",
+        "text": "{{date}}"
+      },
+      "target": {
+        "css": "#irctc-date"
+      },
+      "fallbackTargets": [
+        { "label": "Journey Date" },
+        { "role": "textbox", "name": "Journey Date" },
+        { "placeholder": "YYYY-MM-DD" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "select-irctc-class",
+      "description": "Optionally select travel class",
+      "action": {
+        "type": "select",
+        "value": "{{travelClass}}"
+      },
+      "target": {
+        "css": "#irctc-class"
+      },
+      "fallbackTargets": [
+        { "label": "Travel Class" },
+        { "role": "combobox", "name": "Travel Class" }
+      ],
+      "optional": true,
+      "retries": 1
+    },
+    {
+      "id": "select-irctc-quota",
+      "description": "Optionally select booking quota",
+      "action": {
+        "type": "select",
+        "value": "{{quota}}"
+      },
+      "target": {
+        "css": "#irctc-quota"
+      },
+      "fallbackTargets": [
+        { "label": "Quota" },
+        { "role": "combobox", "name": "Quota" }
+      ],
+      "optional": true,
+      "retries": 1
+    },
+    {
+      "id": "click-irctc-search",
+      "description": "Click Search Trains button",
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "css": "#irctc-search-btn"
+      },
+      "fallbackTargets": [
+        { "role": "button", "name": "Search Trains" },
+        { "text": "Search Trains" }
+      ],
+      "verify": {
+        "type": "element_visible",
+        "target": { "css": "#train-summary" },
+        "timeoutMs": 5000
+      },
+      "retries": 1
+    },
+    {
+      "id": "observe-irctc-train-results",
+      "description": "Observe matching trains, fares, and seat availability",
+      "action": {
+        "type": "observe"
+      },
+      "extractKey": "irctc_train_results"
+    }
+  ]
+}

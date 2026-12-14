@@ -1,0 +1,54 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+target/
+*.node
+*.tsbuildinfo
+
+# Logs & runtime state
+*.log
+npm-debug.log*
+pnpm-debug.log*
+.karta/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# Local secrets & user configs (never commit!)
+.env
+.env.*
+!.env.example
+config.local.yaml
+config.yaml
+telegram-state.json
+local-ggufs.json
+model-licenses.json
+*.pfx
+*.p12
+*.key
+*.pem
+
+# Downloaded models & third-party benchmark datasets (never commit!)
+models/
+*.gguf
+*.onnx
+bench/hv2a/data/
+bench/hv2a/downloads/
+bench/hv2a/audio/
+!bench/hv2a/manifests/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS & IDEs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

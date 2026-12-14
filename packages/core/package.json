@@ -1,0 +1,31 @@
+{
+  "name": "@anvikta-labs/karta-core",
+  "version": "0.0.1",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "karta": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@anvikta-labs/karta-brain": "workspace:*",
+    "@anvikta-labs/karta-drivers": "workspace:*",
+    "@anvikta-labs/karta-shared": "workspace:*",
+    "@anvikta-labs/karta-voice-nlu": "workspace:*",
+    "@clack/prompts": "^1.9.0",
+    "ai": "^7.1.5",
+    "zod": "^4.6.7"
+  }
+}

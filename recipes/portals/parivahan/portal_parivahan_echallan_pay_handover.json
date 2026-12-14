@@ -1,0 +1,136 @@
+{
+  "id": "portal_parivahan_echallan_pay_handover",
+  "name": "Parivahan eChallan Settlement to T3 Payment & OTP Handover",
+  "description": "Look up pending challans on /portal/parivahan/echallan, select the target challan, request T3 financial approval to confirm settlement, and stop cleanly at the Payment Gateway / Mobile OTP handover checkpoint.",
+  "intents": ["portal_parivahan_echallan_pay_handover", "parivahan_echallan_pay_handover", "pay_echallan"],
+  "domains": ["127.0.0.1", "localhost", "parivahan.gov.in", "*.parivahan.gov.in"],
+  "requiredSlots": ["query", "challanNumber"],
+  "optionalSlots": ["searchType", "mobile"],
+  "clarifyQuestions": {
+    "query": "Challan dhoondhne ke liye Vehicle Registration Number, DL Number, ya Challan Number batayein?",
+    "challanNumber": "Kaunsa pending challan number settle karna hai (e.g. DLCH2026001 ya MHCH2026003)?",
+    "searchType": "Kis field se lookup karein — vehicle, dl, ya challan?",
+    "mobile": "Optional: Receipt aur OTP ke liye 10-digit payer mobile number batayein?"
+  },
+  "maxTier": "T3",
+  "allowLoopback": true,
+  "steps": [
+    {
+      "id": "select-echallan-pay-search-type",
+      "description": "Optionally select eChallan lookup search type",
+      "action": {
+        "type": "select",
+        "value": "{{searchType}}"
+      },
+      "target": {
+        "css": "#echallan-search-type"
+      },
+      "fallbackTargets": [
+        { "label": "Search By" },
+        { "role": "combobox", "name": "Search By" }
+      ],
+      "optional": true,
+      "retries": 1
+    },
+    {
+      "id": "fill-echallan-pay-query",
+      "description": "Enter vehicle, DL, or challan number",
+      "action": {
+        "type": "type",
+        "text": "{{query}}"
+      },
+      "target": {
+        "css": "#echallan-query"
+      },
+      "fallbackTargets": [
+        { "label": "Vehicle / DL / Challan Number" },
+        { "role": "textbox", "name": "Vehicle, DL, or Challan Number" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "click-echallan-pay-lookup",
+      "description": "Search pending challans",
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "css": "#echallan-lookup-btn"
+      },
+      "fallbackTargets": [
+        { "role": "button", "name": "Search Challans" },
+        { "text": "Search Challans" }
+      ],
+      "verify": {
+        "type": "element_visible",
+        "target": { "css": "#echallan-results" },
+        "timeoutMs": 5000
+      },
+      "retries": 1
+    },
+    {
+      "id": "select-pending-challan",
+      "description": "Select the target pending challan radio option",
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "css": "#echallan-select-{{challanNumber}}"
+      },
+      "fallbackTargets": [
+        { "role": "radio", "name": "Select challan {{challanNumber}}" },
+        { "css": "input[name='challanNumber'][value='{{challanNumber}}']" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "fill-echallan-payer-mobile",
+      "description": "Optionally enter payer 10-digit mobile number",
+      "action": {
+        "type": "type",
+        "text": "{{mobile}}"
+      },
+      "target": {
+        "css": "#echallan-payer-mobile"
+      },
+      "fallbackTargets": [
+        { "label": "Payer Mobile Number" },
+        { "role": "textbox", "name": "Payer Mobile Number" },
+        { "placeholder": "10-digit mobile number" }
+      ],
+      "optional": true,
+      "retries": 1
+    },
+    {
+      "id": "submit-echallan-settlement",
+      "description": "Confirm challan settlement to open T3 payment/OTP handover page (T3 financial approval required)",
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "css": "#echallan-settle-btn"
+      },
+      "fallbackTargets": [
+        { "role": "button", "name": "Confirm Challan Settlement" },
+        { "text": "Confirm Challan Settlement" }
+      ],
+      "tierOverride": "T3",
+      "verify": {
+        "type": "url_contains",
+        "value": "/portal/parivahan/echallan/pay",
+        "timeoutMs": 5000
+      },
+      "retries": 1,
+      "expectHandover": "otp"
+    },
+    {
+      "id": "observe-echallan-pay-handover",
+      "description": "Observe eChallan T3 payment gateway & Mobile OTP checkpoint and hand over to the user",
+      "action": {
+        "type": "observe"
+      },
+      "expectHandover": "payment",
+      "extractKey": "parivahan_echallan_pay_handover"
+    }
+  ]
+}

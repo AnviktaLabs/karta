@@ -1,0 +1,191 @@
+{
+  "id": "portal_parivahan_dl_renewal_submit",
+  "name": "Parivahan Sarathi DL Renewal / Address Change to CAPTCHA & OTP Handover (T2 Approval-Gated)",
+  "description": "Select state and dynamically populated state-specific RTO office on /portal/parivahan/sarathi, fill DL renewal / address change fields, request T2 approval to submit, and stop cleanly at CAPTCHA + Mobile OTP handover.",
+  "intents": ["portal_parivahan_dl_renewal_submit", "parivahan_dl_renewal_submit", "submit_dl_renewal"],
+  "domains": ["127.0.0.1", "localhost", "parivahan.gov.in", "*.parivahan.gov.in"],
+  "requiredSlots": ["state", "rto", "dlNumber", "dob", "newAddress", "pincode"],
+  "optionalSlots": ["serviceType", "mobile"],
+  "clarifyQuestions": {
+    "state": "DL renewal / address change ke liye State kaunsa chunein — DL, MH, KA, UP, ya RJ?",
+    "rto": "Us state ka kaunsa RTO office select karna hai (e.g. DL01, MH12, KA01, UP16, RJ14)?",
+    "serviceType": "Kaunsi service chahiye — DL Renewal, Change of Address, ya DL Renewal & Address Change?",
+    "dlNumber": "Application ke liye Driving Licence (DL) number batayein?",
+    "dob": "Applicant ki Date of Birth (YYYY-MM-DD) batayein?",
+    "newAddress": "Naya residential address (kam se kam 10 characters) kya likhna hai?",
+    "pincode": "Naye address ka 6-digit PIN code kya hai?",
+    "mobile": "Optional: Applicant ka 10-digit mobile number kya hai?"
+  },
+  "maxTier": "T2",
+  "allowLoopback": true,
+  "steps": [
+    {
+      "id": "select-sarathi-state",
+      "description": "Select applicant state to populate state-specific RTO offices",
+      "action": {
+        "type": "select",
+        "value": "{{state}}"
+      },
+      "target": {
+        "css": "#sarathi-state"
+      },
+      "fallbackTargets": [
+        { "label": "Applicant State" },
+        { "role": "combobox", "name": "Applicant State" }
+      ],
+      "verify": {
+        "type": "element_visible",
+        "target": { "css": "#sarathi-rto" },
+        "timeoutMs": 3000
+      },
+      "retries": 1
+    },
+    {
+      "id": "select-sarathi-rto",
+      "description": "Select dynamically populated state-specific RTO office",
+      "action": {
+        "type": "select",
+        "value": "{{rto}}"
+      },
+      "target": {
+        "css": "#sarathi-rto"
+      },
+      "fallbackTargets": [
+        { "label": "RTO Office" },
+        { "role": "combobox", "name": "RTO Office" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "select-sarathi-service-type",
+      "description": "Optionally select DL Renewal or Change of Address service type",
+      "action": {
+        "type": "select",
+        "value": "{{serviceType}}"
+      },
+      "target": {
+        "css": "#sarathi-service-type"
+      },
+      "fallbackTargets": [
+        { "label": "Service Type" },
+        { "role": "combobox", "name": "Service Type" }
+      ],
+      "optional": true,
+      "retries": 1
+    },
+    {
+      "id": "fill-sarathi-apply-dl",
+      "description": "Enter application Driving Licence number",
+      "action": {
+        "type": "type",
+        "text": "{{dlNumber}}"
+      },
+      "target": {
+        "css": "#sarathi-apply-dl"
+      },
+      "fallbackTargets": [
+        { "label": "Application DL Number" },
+        { "role": "textbox", "name": "Application DL Number" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "fill-sarathi-apply-dob",
+      "description": "Enter applicant Date of Birth",
+      "action": {
+        "type": "type",
+        "text": "{{dob}}"
+      },
+      "target": {
+        "css": "#sarathi-apply-dob"
+      },
+      "fallbackTargets": [
+        { "label": "Applicant Date of Birth" },
+        { "role": "textbox", "name": "Applicant Date of Birth" },
+        { "placeholder": "YYYY-MM-DD" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "fill-sarathi-new-address",
+      "description": "Enter new residential address",
+      "action": {
+        "type": "type",
+        "text": "{{newAddress}}"
+      },
+      "target": {
+        "css": "#sarathi-new-address"
+      },
+      "fallbackTargets": [
+        { "label": "New Residential Address" },
+        { "role": "textbox", "name": "New Residential Address" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "fill-sarathi-pincode",
+      "description": "Enter 6-digit PIN code",
+      "action": {
+        "type": "type",
+        "text": "{{pincode}}"
+      },
+      "target": {
+        "css": "#sarathi-pincode"
+      },
+      "fallbackTargets": [
+        { "label": "PIN Code" },
+        { "role": "textbox", "name": "PIN Code" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "fill-sarathi-mobile",
+      "description": "Optionally enter applicant mobile number",
+      "action": {
+        "type": "type",
+        "text": "{{mobile}}"
+      },
+      "target": {
+        "css": "#sarathi-mobile"
+      },
+      "fallbackTargets": [
+        { "label": "Applicant Mobile Number" },
+        { "role": "textbox", "name": "Applicant Mobile Number" },
+        { "placeholder": "10-digit mobile number" }
+      ],
+      "optional": true,
+      "retries": 1
+    },
+    {
+      "id": "submit-sarathi-application",
+      "description": "Submit Sarathi DL renewal / address change application to reach CAPTCHA/OTP handover (T2 approval required)",
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "css": "#sarathi-apply-submit-btn"
+      },
+      "fallbackTargets": [
+        { "role": "button", "name": "Submit Application" },
+        { "text": "Submit Application" }
+      ],
+      "tierOverride": "T2",
+      "verify": {
+        "type": "url_contains",
+        "value": "/portal/parivahan/sarathi/verify",
+        "timeoutMs": 5000
+      },
+      "retries": 1,
+      "expectHandover": "captcha"
+    },
+    {
+      "id": "observe-sarathi-handover",
+      "description": "Observe Sarathi CAPTCHA & Mobile OTP verification screen and hand over to the user",
+      "action": {
+        "type": "observe"
+      },
+      "expectHandover": "captcha",
+      "extractKey": "parivahan_sarathi_handover"
+    }
+  ]
+}

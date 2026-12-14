@@ -1,0 +1,312 @@
+{
+  "schemaVersion": "karta.week10-11.eval.v1",
+  "generatedAt": "2026-12-13T01:12:52.252Z",
+  "runId": "w1011-1797124261685-2b4ba8",
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "nodeVersion": "v24.18.0",
+    "cpuModel": "13th Gen Intel(R) Core(TM) i5-13420H",
+    "cpuCores": 12,
+    "totalMemoryGb": 15.7
+  },
+  "exitCriteriaVerdicts": {
+    "ec1FreshLiteZeroKeyPortable": true,
+    "ec2InteractiveLogonSession": true,
+    "ec3KillSwitchZeroOrphans": true,
+    "ec4TelegramRemoteAndRedaction": true,
+    "ec5WorkspaceRegressionAndHygiene": true,
+    "allPassed": true
+  },
+  "ec1": {
+    "passed": true,
+    "bundleManifest": {
+      "portableNode": true,
+      "nodeSea": false,
+      "seaConfigAbsent": true,
+      "verifiedFileCount": 145,
+      "checksumMismatchCount": 0,
+      "sideBySideAddonPresent": true,
+      "sideBySideHostPresent": true,
+      "defaultConfigLocalOnly": true
+    },
+    "tierClassification": {
+      "lite8GbCtx8192": true,
+      "standard16GbCtx16384": true,
+      "gpuCudaDetected": true,
+      "overrideRespected": true,
+      "portableCliTierJsonOk": true
+    },
+    "portableDaemonLive": {
+      "pid": 6924,
+      "pipeName": "\\\\.\\pipe\\karta-core-ec1-032e0767",
+      "pipeDacl": {
+        "pipePath": "\\\\.\\pipe\\karta-core-ec1-032e0767",
+        "currentUserSid": "<user-sid>",
+        "allowedSids": [
+          "<user-sid>"
+        ],
+        "currentUserOnly": true,
+        "daclProtected": true,
+        "sddl": "D:P(A;;FA;;;<user-sid>)"
+      },
+      "stopEventDacl": {
+        "pipePath": "Local\\karta-stop-ec1-032e0767",
+        "currentUserSid": "<user-sid>",
+        "allowedSids": [
+          "<user-sid>"
+        ],
+        "currentUserOnly": true,
+        "daclProtected": true,
+        "sddl": "D:P(A;;0x1f0003;;;<user-sid>)"
+      },
+      "localOnlyMode": true,
+      "configuredCloudProviders": [],
+      "nonOsiLicenseGateEnforced": true,
+      "osiModelNoGate": true,
+      "localGgufZeroGateBypassed": true,
+      "taskCompletedLocalOnly": true,
+      "taskCloudSteps": 0,
+      "upgradeTipShownExactCopy": true,
+      "upgradeTipDismissed": true,
+      "gracefulStopMs": 58,
+      "exitedCleanly": true
+    },
+    "liveLocalLfm3Run": {
+      "executed": true,
+      "passed": true,
+      "ctxSize": 8192,
+      "cloudNetworkCallsBlocked": 0,
+      "loopbackCallsObserved": 3,
+      "durationMs": 12988,
+      "details": "Portable node.exe + core.mjs passed live LFM3-1.7B fast contract test (ctx=8192, loopbackCalls=3, cloudCalls=0)."
+    },
+    "durationMs": 16252
+  },
+  "ec2": {
+    "passed": true,
+    "generatedXml": {
+      "valid": true,
+      "session0Safe": true,
+      "logonTrigger": true,
+      "interactiveTokenOnly": true,
+      "runLevelLeastPrivilege": true,
+      "utf16LeBomValid": true,
+      "multipleInstancesIgnoreNew": true,
+      "executionTimeLimitPt0s": true
+    },
+    "tamperedRejections": [
+      {
+        "name": "S4U logon type",
+        "rejected": true,
+        "session0Safe": false,
+        "errorCount": 2
+      },
+      {
+        "name": "Password logon type",
+        "rejected": true,
+        "session0Safe": false,
+        "errorCount": 2
+      },
+      {
+        "name": "ServiceAccount logon type",
+        "rejected": true,
+        "session0Safe": false,
+        "errorCount": 2
+      },
+      {
+        "name": "InteractiveTokenOrPassword logon type",
+        "rejected": true,
+        "session0Safe": false,
+        "errorCount": 2
+      },
+      {
+        "name": "BootTrigger (Session 0 boot)",
+        "rejected": true,
+        "session0Safe": false,
+        "errorCount": 2
+      },
+      {
+        "name": "NT AUTHORITY\\SYSTEM account",
+        "rejected": true,
+        "session0Safe": false,
+        "errorCount": 2
+      },
+      {
+        "name": "Entity-obfuscated &#83;4U",
+        "rejected": true,
+        "session0Safe": false,
+        "errorCount": 2
+      },
+      {
+        "name": "Comment-split S<!--x-->4U",
+        "rejected": true,
+        "session0Safe": false,
+        "errorCount": 2
+      },
+      {
+        "name": "Elevated HighestAvailable RunLevel",
+        "rejected": true,
+        "session0Safe": true,
+        "errorCount": 1
+      }
+    ],
+    "signArtifactsDryRun": {
+      "exitCode": 0,
+      "coversAllFiveTargets": true,
+      "signtoolFound": true,
+      "outputSummary": " | DryRun validation complete: 3 / 5 artifact target(s) present; zero files modified."
+    },
+    "installerHooksDryRun": {
+      "postInstallExitCode": 0,
+      "postInstallUsedCoreCli": true,
+      "preUninstallExitCode": 0
+    },
+    "durationMs": 2343
+  },
+  "ec3": {
+    "passed": true,
+    "pathAGracefulStopEvent": {
+      "passed": true,
+      "corePid": 20440,
+      "nativeHostPid": 3580,
+      "workerChildPid": 19568,
+      "stopEventDaclOk": true,
+      "nativeHostPipeDaclOk": true,
+      "gracefulExited": true,
+      "hardKilled": false,
+      "elapsedMs": 20,
+      "survivingPids": [],
+      "orphanCount": 0
+    },
+    "pathBTwoSecondHardKillFallback": {
+      "passed": true,
+      "corePid": 24420,
+      "nativeHostPid": 3248,
+      "workerChildPid": 17772,
+      "stopEventDaclOk": true,
+      "nativeHostPipeDaclOk": true,
+      "gracefulExited": false,
+      "hardKilled": true,
+      "elapsedMs": 2027,
+      "survivingPids": [],
+      "orphanCount": 0
+    },
+    "durationMs": 2550
+  },
+  "ec4": {
+    "passed": true,
+    "botTokenVaultOnly": true,
+    "botTokenPlaintextLeaksOnDisk": 0,
+    "privacyNoticeDisplayed": true,
+    "qrSvgAndAsciiGenerated": true,
+    "unpairedUserRejected": true,
+    "pairingSucceededOnceAndRejectedReplay": true,
+    "t2ApprovalButtonPassed": true,
+    "t2InvalidVerbRejectedWithoutConsuming": true,
+    "t3VoiceOnlyRefused": true,
+    "t3TextApproveRefused": true,
+    "t3NegativeReplyRejectedWithoutCommandLeak": true,
+    "t3FreshButtonConfirmed": true,
+    "unredactedScreenshotFailClosed": true,
+    "numberedMarkRedactionBoxAllBlackPixels": true,
+    "numberedMarkOverlayPixelsDrawn": 2706,
+    "numberedMarkRepliesMatched": true,
+    "screenshotsOffTextOnlyFallback": true,
+    "lockedPcDesktopRefusedExactCopy": true,
+    "lockedPcAllowedCategories": [
+      "browser",
+      "mcp",
+      "file",
+      "shell"
+    ],
+    "captchaHandoverExactCopyAndResume": true,
+    "stopCommandTriggeredKillSwitch": true,
+    "canarySecretLeaksAcrossAllSurfaces": 0,
+    "botTokenLeaksAcrossAllSurfaces": 0,
+    "durationMs": 116
+  },
+  "ec5": {
+    "passed": true,
+    "commands": [
+      {
+        "name": "cargo test --workspace",
+        "command": "cargo test --workspace",
+        "exitCode": 0,
+        "passed": true,
+        "durationMs": 6632,
+        "summary": "test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.58s | test result: ok. 41 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.43s | test result: ok. 0 passed; 0 failed; 0 ignored"
+      },
+      {
+        "name": "cargo test --manifest-path app/src-tauri/Cargo.toml",
+        "command": "cargo test --manifest-path app/src-tauri/Cargo.toml",
+        "exitCode": 0,
+        "passed": true,
+        "durationMs": 29881,
+        "summary": "test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s | test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s | test result: ok. 0 passed; 0 failed; 0 ignored;"
+      },
+      {
+        "name": "pnpm.cmd build",
+        "command": "pnpm.cmd build",
+        "exitCode": 0,
+        "passed": true,
+        "durationMs": 2081,
+        "summary": "$ tsc -p tsconfig.json | $ tsc -p tsconfig.json"
+      },
+      {
+        "name": "pnpm.cmd typecheck",
+        "command": "pnpm.cmd typecheck",
+        "exitCode": 0,
+        "passed": true,
+        "durationMs": 1911,
+        "summary": "$ tsc -p tsconfig.json --noEmit | $ tsc -p tsconfig.json --noEmit"
+      },
+      {
+        "name": "pnpm.cmd test",
+        "command": "pnpm.cmd test",
+        "exitCode": 0,
+        "passed": true,
+        "durationMs": 35599,
+        "summary": "Test Files  20 passed (20) | Tests  237 passed (237) | Duration  34.90s (tests 85%, import 13%, transform 1%)"
+      },
+      {
+        "name": "pnpm.cmd --dir app build",
+        "command": "pnpm.cmd --dir app build",
+        "exitCode": 0,
+        "passed": true,
+        "durationMs": 2685,
+        "summary": "✓ built in 648ms"
+      },
+      {
+        "name": "pnpm.cmd --dir app test",
+        "command": "pnpm.cmd --dir app test",
+        "exitCode": 0,
+        "passed": true,
+        "durationMs": 3282,
+        "summary": "Test Files  1 passed (1) | Tests  7 passed (7) | Duration  2.57s (transform 140ms, setup 377ms, collect 271ms, tests 998ms, environment 457ms, prepare 97ms)"
+      },
+      {
+        "name": "pytest bench/hv2a/",
+        "command": ".venv\\Scripts\\pytest.exe bench/hv2a/",
+        "exitCode": 0,
+        "passed": true,
+        "durationMs": 4964,
+        "summary": "============================= 30 passed in 4.26s =============================="
+      }
+    ],
+    "hygiene": {
+      "passed": true,
+      "currentUserSid": "<user-sid>",
+      "appDataKartaExistedBefore": false,
+      "appDataKartaExistsAfter": false,
+      "appDataKartaUntouched": true,
+      "orphanNativeHostProcesses": 0,
+      "orphanLlamaServerProcesses": 0,
+      "orphanKartaEdgeProcesses": 0,
+      "leftoverTestVaultEntries": 0,
+      "leftoverKartaScheduledTasks": []
+    },
+    "durationMs": 89300
+  },
+  "durationMs": 110567
+}

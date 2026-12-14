@@ -1,0 +1,118 @@
+{
+  "id": "recipe_irctc_book_handover",
+  "name": "IRCTC Train Booking to Payment Handover",
+  "description": "Search IRCTC trains, click Book Ticket (T2 approval-gated), and pause for T3 user payment handover.",
+  "intents": ["book_train", "irctc_book"],
+  "domains": ["127.0.0.1", "localhost", "irctc.co.in", "*.irctc.co.in"],
+  "requiredSlots": ["from", "to", "date"],
+  "optionalSlots": ["travelClass", "trainNumber"],
+  "clarifyQuestions": {
+    "from": "Ticket booking ke liye origin station batayein?",
+    "to": "Destination station kaunsa hai?",
+    "date": "Kis date (YYYY-MM-DD) ki ticket book karni hai?"
+  },
+  "maxTier": "T3",
+  "allowLoopback": true,
+  "steps": [
+    {
+      "id": "fill-irctc-from",
+      "description": "Enter origin station",
+      "action": {
+        "type": "type",
+        "text": "{{from}}"
+      },
+      "target": {
+        "css": "#irctc-from"
+      },
+      "fallbackTargets": [
+        { "label": "From Station" },
+        { "placeholder": "e.g. Delhi or NDLS" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "fill-irctc-to",
+      "description": "Enter destination station",
+      "action": {
+        "type": "type",
+        "text": "{{to}}"
+      },
+      "target": {
+        "css": "#irctc-to"
+      },
+      "fallbackTargets": [
+        { "label": "To Station" },
+        { "placeholder": "e.g. Jaipur or JP" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "fill-irctc-date",
+      "description": "Enter journey date",
+      "action": {
+        "type": "type",
+        "text": "{{date}}"
+      },
+      "target": {
+        "css": "#irctc-date"
+      },
+      "fallbackTargets": [
+        { "label": "Journey Date" },
+        { "placeholder": "YYYY-MM-DD" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "click-irctc-search",
+      "description": "Search matching trains",
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "css": "#irctc-search-btn"
+      },
+      "fallbackTargets": [
+        { "role": "button", "name": "Search Trains" },
+        { "text": "Search Trains" }
+      ],
+      "verify": {
+        "type": "text_visible",
+        "value": "Found",
+        "timeoutMs": 5000
+      },
+      "retries": 1
+    },
+    {
+      "id": "click-book-ticket",
+      "description": "Click Book Ticket to proceed to payment gateway (T2 approval required)",
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "css": "#book-train-12015"
+      },
+      "fallbackTargets": [
+        { "css": ".book-ticket-btn" },
+        { "role": "link", "name": "Book Ticket" },
+        { "text": "Book Ticket" }
+      ],
+      "tierOverride": "T2",
+      "verify": {
+        "type": "url_contains",
+        "value": "/portal/irctc/payment",
+        "timeoutMs": 5000
+      },
+      "retries": 1,
+      "expectHandover": "payment"
+    },
+    {
+      "id": "observe-payment-handover",
+      "description": "Observe IRCTC payment page and hand over payment to the user",
+      "action": {
+        "type": "observe"
+      },
+      "expectHandover": "payment",
+      "extractKey": "payment_handover"
+    }
+  ]
+}

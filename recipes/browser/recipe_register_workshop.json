@@ -1,0 +1,118 @@
+{
+  "id": "recipe_register_workshop",
+  "name": "Workshop Registration Form (Clarification + T2 Approval)",
+  "description": "Fill the workshop registration form on /forms/register, asking a Hinglish clarifying question if track or other required slots are missing, and require T2 approval to submit.",
+  "intents": ["register_workshop", "workshop_register"],
+  "domains": ["127.0.0.1", "localhost"],
+  "requiredSlots": ["fullName", "email", "city", "track"],
+  "clarifyQuestions": {
+    "fullName": "Workshop registration ke liye aapka poora naam kya hai?",
+    "email": "Confirmation bhejne ke liye aapka email address batayein?",
+    "city": "Aap kis shehar (Delhi, Mumbai, Bengaluru, Jaipur, Hyderabad, Pune) se register kar rahe hain?",
+    "track": "Workshop ke liye kaunsa track chunein — AI Agents, Web Security, Cloud Infra, ya Hindi NLP?"
+  },
+  "maxTier": "T2",
+  "allowLoopback": true,
+  "steps": [
+    {
+      "id": "fill-reg-name",
+      "description": "Enter participant full name",
+      "action": {
+        "type": "type",
+        "text": "{{fullName}}"
+      },
+      "target": {
+        "css": "#reg-name"
+      },
+      "fallbackTargets": [
+        { "label": "Full Name" },
+        { "placeholder": "Enter full name" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "fill-reg-email",
+      "description": "Enter participant email address",
+      "action": {
+        "type": "type",
+        "text": "{{email}}"
+      },
+      "target": {
+        "css": "#reg-email"
+      },
+      "fallbackTargets": [
+        { "label": "Email Address" },
+        { "placeholder": "name@example.com" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "select-reg-city",
+      "description": "Select participant city",
+      "action": {
+        "type": "select",
+        "value": "{{city}}"
+      },
+      "target": {
+        "css": "#reg-city"
+      },
+      "fallbackTargets": [
+        { "label": "City" },
+        { "role": "combobox", "name": "City" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "select-reg-track",
+      "description": "Select workshop track",
+      "action": {
+        "type": "select",
+        "value": "{{track}}"
+      },
+      "target": {
+        "css": "#reg-track"
+      },
+      "fallbackTargets": [
+        { "label": "Workshop Track" },
+        { "role": "combobox", "name": "Workshop Track" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "check-reg-agree",
+      "description": "Tick agree to workshop guidelines checkbox",
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "css": "#reg-agree"
+      },
+      "fallbackTargets": [
+        { "role": "checkbox" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "submit-workshop-registration",
+      "description": "Submit Workshop Registration form (T2 approval required)",
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "css": "#submit-register-btn"
+      },
+      "fallbackTargets": [
+        { "role": "button", "name": "Submit Registration" },
+        { "text": "Submit Registration" }
+      ],
+      "tierOverride": "T2",
+      "verify": {
+        "type": "text_visible",
+        "value": "Registration Confirmed",
+        "timeoutMs": 5000
+      },
+      "retries": 1,
+      "extractKey": "registration_confirmation"
+    }
+  ]
+}

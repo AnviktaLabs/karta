@@ -1,0 +1,60 @@
+{
+  "id": "recipe_web_search",
+  "name": "Web Search (KartaKhoj)",
+  "description": "Search the web on /search using a query string and capture the matching results.",
+  "intents": ["search_web", "web_search"],
+  "domains": ["127.0.0.1", "localhost"],
+  "requiredSlots": ["query"],
+  "optionalSlots": ["category"],
+  "clarifyQuestions": {
+    "query": "Aap web par kya search karna chahte hain?"
+  },
+  "maxTier": "T1",
+  "allowLoopback": true,
+  "steps": [
+    {
+      "id": "type-search-query",
+      "description": "Enter search query in the Search Query box",
+      "action": {
+        "type": "type",
+        "text": "{{query}}"
+      },
+      "target": {
+        "css": "#search-query"
+      },
+      "fallbackTargets": [
+        { "label": "Search Query" },
+        { "placeholder": "Search gold rate, RBI news, weather, keyboards..." }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "click-search-btn",
+      "description": "Click Search button to load results",
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "css": "#search-btn"
+      },
+      "fallbackTargets": [
+        { "role": "button", "name": "Search" },
+        { "text": "Search" }
+      ],
+      "verify": {
+        "type": "url_contains",
+        "value": "q=",
+        "timeoutMs": 5000
+      },
+      "retries": 1
+    },
+    {
+      "id": "observe-search-results",
+      "description": "Observe and extract search results summary",
+      "action": {
+        "type": "observe"
+      },
+      "extractKey": "search_results"
+    }
+  ]
+}

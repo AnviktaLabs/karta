@@ -1,0 +1,135 @@
+{
+  "id": "recipe_feedback_submit",
+  "name": "Customer Feedback Form Submission (T2 Approval-Gated)",
+  "description": "Fill the multi-field feedback form on /forms/feedback and request T2 approval before submitting.",
+  "intents": ["submit_feedback", "feedback_form"],
+  "domains": ["127.0.0.1", "localhost"],
+  "requiredSlots": ["name", "email", "topic", "rating", "message"],
+  "clarifyQuestions": {
+    "name": "Feedback form ke liye aapka poora naam kya hai?",
+    "email": "Aapka email address kya hai?",
+    "topic": "Topic kya chunein — Product Support, Delivery, Billing, ya General Feedback?",
+    "rating": "Kitni rating deni hai (5 - Excellent se 1 - Very Poor)?",
+    "message": "Comments mein kya message likhna hai?"
+  },
+  "maxTier": "T2",
+  "allowLoopback": true,
+  "steps": [
+    {
+      "id": "fill-feedback-name",
+      "description": "Type customer full name",
+      "action": {
+        "type": "type",
+        "text": "{{name}}"
+      },
+      "target": {
+        "css": "#feedback-name"
+      },
+      "fallbackTargets": [
+        { "label": "Full Name" },
+        { "placeholder": "Enter your full name" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "fill-feedback-email",
+      "description": "Type customer email address",
+      "action": {
+        "type": "type",
+        "text": "{{email}}"
+      },
+      "target": {
+        "css": "#feedback-email"
+      },
+      "fallbackTargets": [
+        { "label": "Email Address" },
+        { "placeholder": "name@example.com" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "select-feedback-topic",
+      "description": "Select feedback topic",
+      "action": {
+        "type": "select",
+        "value": "{{topic}}"
+      },
+      "target": {
+        "css": "#feedback-topic"
+      },
+      "fallbackTargets": [
+        { "label": "Topic" },
+        { "role": "combobox", "name": "Topic" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "select-feedback-rating",
+      "description": "Select customer rating",
+      "action": {
+        "type": "select",
+        "value": "{{rating}}"
+      },
+      "target": {
+        "css": "#feedback-rating"
+      },
+      "fallbackTargets": [
+        { "label": "Rating" },
+        { "role": "combobox", "name": "Rating" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "fill-feedback-message",
+      "description": "Type feedback comments",
+      "action": {
+        "type": "type",
+        "text": "{{message}}"
+      },
+      "target": {
+        "css": "#feedback-message"
+      },
+      "fallbackTargets": [
+        { "label": "Comments" },
+        { "placeholder": "Share your feedback" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "check-feedback-consent",
+      "description": "Tick feedback accuracy confirmation checkbox",
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "css": "#feedback-consent"
+      },
+      "fallbackTargets": [
+        { "role": "checkbox" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "submit-feedback",
+      "description": "Submit Customer Feedback form (T2 approval required)",
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "css": "#submit-feedback-btn"
+      },
+      "fallbackTargets": [
+        { "role": "button", "name": "Submit Feedback" },
+        { "text": "Submit Feedback" }
+      ],
+      "tierOverride": "T2",
+      "verify": {
+        "type": "text_visible",
+        "value": "Feedback Submitted Successfully",
+        "timeoutMs": 5000
+      },
+      "retries": 1,
+      "extractKey": "feedback_confirmation"
+    }
+  ]
+}

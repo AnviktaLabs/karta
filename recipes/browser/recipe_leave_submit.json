@@ -1,0 +1,121 @@
+{
+  "id": "recipe_leave_submit",
+  "name": "Employee Leave Request Submission (T2 Approval-Gated)",
+  "description": "Fill the employee leave request form on /forms/leave and require T2 user approval before submitting.",
+  "intents": ["submit_leave", "apply_leave", "leave_request"],
+  "domains": ["127.0.0.1", "localhost"],
+  "requiredSlots": ["employeeName", "leaveType", "startDate", "days", "reason"],
+  "clarifyQuestions": {
+    "employeeName": "Leave request ke liye employee ka naam kya hai?",
+    "leaveType": "Kaunsi chhutti leni hai — Casual Leave, Sick Leave, ya Earned Leave?",
+    "startDate": "Leave kis date (YYYY-MM-DD) se shuru hogi?",
+    "days": "Kitne din (1, 2, 3, ya 5) ki leave chahiye?",
+    "reason": "Leave ka brief reason kya likhna hai?"
+  },
+  "maxTier": "T2",
+  "allowLoopback": true,
+  "steps": [
+    {
+      "id": "fill-leave-employee",
+      "description": "Enter employee name",
+      "action": {
+        "type": "type",
+        "text": "{{employeeName}}"
+      },
+      "target": {
+        "css": "#leave-employee"
+      },
+      "fallbackTargets": [
+        { "label": "Employee Name" },
+        { "placeholder": "Enter employee name" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "select-leave-type",
+      "description": "Select leave type",
+      "action": {
+        "type": "select",
+        "value": "{{leaveType}}"
+      },
+      "target": {
+        "css": "#leave-type"
+      },
+      "fallbackTargets": [
+        { "label": "Leave Type" },
+        { "role": "combobox", "name": "Leave Type" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "fill-leave-date",
+      "description": "Enter leave start date",
+      "action": {
+        "type": "type",
+        "text": "{{startDate}}"
+      },
+      "target": {
+        "css": "#leave-date"
+      },
+      "fallbackTargets": [
+        { "label": "Start Date" },
+        { "placeholder": "YYYY-MM-DD" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "select-leave-days",
+      "description": "Select number of leave days",
+      "action": {
+        "type": "select",
+        "value": "{{days}}"
+      },
+      "target": {
+        "css": "#leave-days"
+      },
+      "fallbackTargets": [
+        { "label": "Number of Days" },
+        { "role": "combobox", "name": "Number of Days" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "fill-leave-reason",
+      "description": "Type reason for leave",
+      "action": {
+        "type": "type",
+        "text": "{{reason}}"
+      },
+      "target": {
+        "css": "#leave-reason"
+      },
+      "fallbackTargets": [
+        { "label": "Reason" },
+        { "placeholder": "Brief reason for leave" }
+      ],
+      "retries": 1
+    },
+    {
+      "id": "submit-leave-request",
+      "description": "Submit Employee Leave Request form (T2 approval required)",
+      "action": {
+        "type": "click"
+      },
+      "target": {
+        "css": "#submit-leave-btn"
+      },
+      "fallbackTargets": [
+        { "role": "button", "name": "Submit Leave Request" },
+        { "text": "Submit Leave Request" }
+      ],
+      "tierOverride": "T2",
+      "verify": {
+        "type": "text_visible",
+        "value": "Leave Request Submitted",
+        "timeoutMs": 5000
+      },
+      "retries": 1,
+      "extractKey": "leave_confirmation"
+    }
+  ]
+}

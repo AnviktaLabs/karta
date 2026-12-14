@@ -1,0 +1,18 @@
+# Karta HV2A Week 2 Python dependencies (CPU-first Windows)
+# Install into repo-local gitignored venv:
+#   python -m venv .venv
+#   .venv\Scripts\python.exe -m pip install -r bench/hv2a/requirements.txt
+
+huggingface_hub>=0.25.0
+datasets>=3.0.0
+soundfile>=0.12.1
+numpy>=1.26.0
+scipy>=1.13.0
+jiwer>=3.0.0
+edge-tts>=6.1.12
+faster-whisper>=1.0.3
+onnxruntime>=1.19.0
+tokenizers>=0.20.0
+pytest>=8.0.0
+requests>=2.32.0
+psutil>=6.0.0
